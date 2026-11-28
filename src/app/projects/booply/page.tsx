@@ -4,17 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FaApple } from 'react-icons/fa';
 import { FiCheck, FiChevronDown, FiSmartphone } from 'react-icons/fi';
-import {
-  LuBell,
-  LuSmile,
-  LuCloud,
-  LuDownload,
-  LuGift,
-  LuPawPrint,
-  LuScale,
-  LuSparkles,
-  LuUserX,
-} from 'react-icons/lu';
+import { LuBell, LuSmile, LuCloud, LuDownload, LuGift, LuPawPrint, LuScale, LuSparkles, LuUserX } from 'react-icons/lu';
 import { PhoneScreenshot } from '@/src/components/shared/phone-screenshot';
 import { ProjectFooterMark, ProjectHero } from '@/src/components/shared/project-hero';
 import { getProject } from '@/src/consts/projects';
