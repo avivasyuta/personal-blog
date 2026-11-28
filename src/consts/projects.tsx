@@ -7,8 +7,8 @@ export const projects: Project[] = [
   {
     name: 'Booply',
     description:
-      'An iOS app for keeping track of a pet’s health and daily care: medications on a schedule, meals, a wellness timeline and preventive care with due dates, for dogs and cats.',
-    tagline: 'Medications, meals and wellness of your dog or cat in one app.',
+      'A free iOS app for a dog’s or cat’s health and daily care: medications on a schedule, meals, vet visits with lab results and documents, and vaccinations with due dates.',
+    tagline: 'Medications, meals and vet visits of your dog or cat in one app.',
     platform: 'iOS app',
     link: '/projects/booply',
     logoPath: '/booply/booply.png',
