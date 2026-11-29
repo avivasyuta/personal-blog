@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
 import type { Project } from '@/src/types';
 import { projects } from '@/src/consts/projects';
-import { cn } from '@/src/lib/utils';
+import { cn, externalLinkProps } from '@/src/lib/utils';
 import { SectionHeading } from './section-heading';
 
 type ProjectCardProps = {
@@ -18,6 +18,7 @@ function ProjectCard({ project, isFeatured = false }: ProjectCardProps) {
   return (
     <Link
       href={project.link}
+      {...externalLinkProps(project.link)}
       className={cn(
         'showcase showcase-card group relative isolate flex flex-col overflow-hidden rounded-3xl border border-white/10',
         isFeatured ? 'h-[35rem] md:h-[34rem] md:flex-row' : 'h-[30rem] md:h-[27rem]'
