@@ -10,7 +10,7 @@ export const projects: Project[] = [
       'A free iOS app for a dog’s or cat’s health and daily care: medications on a schedule, meals, vet visits with lab results and documents, and vaccinations with due dates.',
     tagline: 'Medications, meals and vet visits of your dog or cat in one app.',
     platform: 'iOS app',
-    link: '/projects/booply',
+    link: 'https://booply.ivasiuta.dev',
     logoPath: '/booply/booply.png',
     accent: '#f0957f',
     // A fan of three phones; the middle one shows Home, the ones behind it today's doses and meals
