@@ -5,7 +5,7 @@ import type { Project } from '@/src/types';
 import Link from 'next/link';
 import Image from 'next/image';
 import { FiArrowRight } from 'react-icons/fi';
-import { cn } from '@/src/lib/utils';
+import { cn, externalLinkProps } from '@/src/lib/utils';
 import { ShowcaseBackdrop, ShowcaseWatermark } from './showcase-backdrop';
 
 type ProjectShowcaseProps = {
@@ -197,6 +197,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
             >
               <Link
                 href={project.link}
+                {...externalLinkProps(project.link)}
                 className="group/link inline-flex items-center gap-2 rounded-full white-pill px-6 py-3 text-sm font-semibold text-black shadow-[0_12px_32px_-16px_rgba(0,0,0,0.7)]"
               >
                 Explore {project.name}
