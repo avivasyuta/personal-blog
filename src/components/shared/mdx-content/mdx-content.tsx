@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import rehypePrettyCode from 'rehype-pretty-code';
 import remarkGfm from 'remark-gfm';
+import { FiLink } from 'react-icons/fi';
 import { Tabs, Tab } from '@/src/components/ui/tabs';
 import { CodeBlock } from '@/src/components/shared/code-block';
 import { MDXImage } from './mdx-image';
@@ -12,9 +13,29 @@ const components = {
   Tab,
   pre: CodeBlock,
   img: MDXImage,
-  // An anchor on every section, so the post's table of contents can link to it
-  h2: ({ children }: { children?: ReactNode }) => <h2 id={slugify(textOf(children))}>{children}</h2>,
+  h2: SectionHeading,
 };
+
+// An anchor on every section, so the post's table of contents can link to it, plus a link to it that shows on hover
+function SectionHeading({ children }: { children?: ReactNode }) {
+  const id = slugify(textOf(children));
+
+  return (
+    <h2
+      id={id}
+      className="group"
+    >
+      {children}
+      <a
+        href={`#${id}`}
+        aria-label="Link to this section"
+        className="ml-2 inline-flex align-middle text-text-tertiary no-underline opacity-0 transition-opacity group-hover:opacity-100 hover:text-(--accent) focus-visible:opacity-100"
+      >
+        <FiLink size="0.75em" />
+      </a>
+    </h2>
+  );
+}
 
 type MDXContentProps = {
   source: string;
