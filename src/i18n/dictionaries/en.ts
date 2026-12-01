@@ -103,52 +103,6 @@ export const en = {
       contentLanguageNote: null as string | null,
     },
   },
-  mockiato: {
-    metaDescription:
-      'Mockiato is a free, open source Chrome extension for mocking API responses. Set custom body, status code, headers and delay without a backend or proxy.',
-    platform: 'Chrome extension',
-    logoAlt: 'Mockiato extension logo',
-    tagline: 'Mock any API response right in your browser.',
-    description:
-      'An open source Chrome extension for frontend developers. Intercept outgoing requests in real time and replace them with your own responses, no backend required.',
-    facts: ['Chrome extension', 'Free and open source', 'No proxy or config files'],
-    install: 'Install extension',
-    sourceCode: 'Source code',
-    gallery: [
-      { alt: 'Mockiato response mocks grouped into collections', title: 'Response Mocks' },
-      { alt: 'Mockiato mock editor with URL, method, status code and delay', title: 'Mock Settings' },
-      { alt: 'Mockiato mock editor with a JSON response body', title: 'Response Body' },
-      { alt: 'Mockiato mock editor with response headers', title: 'Response Headers' },
-      { alt: 'Mockiato request headers list', title: 'Request Headers' },
-      { alt: 'Mockiato form for adding a request header to a specific URL', title: 'Request Header Settings' },
-    ],
-    features: [
-      {
-        title: 'Replace any response with your own',
-        description:
-          'Match requests by URL (regular expressions supported) and HTTP method, then return the body, status code, headers and delay you need. Test error states and slow networks without touching the backend.',
-      },
-      {
-        title: 'Add headers to outgoing requests',
-        description:
-          'Attach or override headers on the fly to test authentication, feature flags, localization or CORS behavior.',
-      },
-      {
-        title: 'Works right in the browser',
-        description:
-          'No proxy servers, config files or CLI tools. Install the extension and see which requests are mocked straight away.',
-      },
-    ],
-    whatYouCanDo: 'What you can do',
-    galleryTitle: 'Gallery',
-    galleryDescription:
-      'Create rules, manage mocks, and test headers directly in the browser. Click a screenshot to enlarge it.',
-    openImage: (title: string) => `Open image in modal: ${title}`,
-    enjoyingTitle: 'Enjoying Mockiato?',
-    enjoyingDescription: 'A quick review helps other developers find it, and sponsorship keeps it growing.',
-    rate: 'Rate extension',
-    sponsor: 'Sponsor on GitHub',
-  },
   meetbell: {
     metaDescription: 'A macOS menu bar app that reminds you about meetings with a full-screen alert.',
     platform: 'macOS app',

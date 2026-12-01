@@ -65,10 +65,15 @@ const texts: Localized<Record<string, ProjectText>> = {
   },
 };
 
-// Booply's site has its own language switch, so the Russian page links straight to its Russian version
+// Booply's and Mockiato's sites have their own language switch, so the Russian page links straight to their Russian versions
 const booplyLinks: Localized<string> = {
   en: 'https://booply.ivasiuta.dev',
   ru: 'https://booply.ivasiuta.dev/ru',
+};
+
+const mockiatoLinks: Localized<string> = {
+  en: 'https://mockiato.ivasiuta.dev',
+  ru: 'https://mockiato.ivasiuta.dev/ru',
 };
 
 export function getProjects(locale: Locale): Project[] {
@@ -105,7 +110,7 @@ export function getProjects(locale: Locale): Project[] {
     {
       name: 'Mockiato',
       ...texts[locale].Mockiato,
-      link: localizedPath(locale, '/projects/mockiato'),
+      link: mockiatoLinks[locale],
       logoPath: '/mockiato/mockiato.svg',
       accent: '#2f8cf0',
       preview: (
