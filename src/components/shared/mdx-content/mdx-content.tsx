@@ -21,7 +21,10 @@ function SectionHeading({ children }: { children?: ReactNode }) {
   const id = slugify(textOf(children));
 
   return (
-    <h2 id={id} className="group">
+    <h2
+      id={id}
+      className="group"
+    >
       {children}
       <a
         href={`#${id}`}
