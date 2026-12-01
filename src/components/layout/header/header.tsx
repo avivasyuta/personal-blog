@@ -4,8 +4,11 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { FiDownload } from 'react-icons/fi';
 import { DesktopNavigation } from '@/src/components/layout/navigation';
+import { LanguageSwitcher } from '@/src/components/layout/language-switcher';
+import { dictionaries } from '@/src/i18n/dictionaries';
+import { localizedPath, type Locale } from '@/src/i18n/locales';
 
-export function Header() {
+export function Header({ locale }: { locale: Locale }) {
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -30,7 +33,7 @@ export function Header() {
     >
       <div className="flex justify-center md:justify-between items-center w-full max-w-7xl px-4 md:px-8">
         <Link
-          href="/"
+          href={localizedPath(locale, '/')}
           className="font-mono font-bold text-2xl text-primary hover:text-primary-hover transition-colors"
         >
           {'<AI/>'}
@@ -41,13 +44,15 @@ export function Header() {
 
           <div className="h-6 w-px bg-border"></div>
 
+          <LanguageSwitcher locale={locale} />
+
           <Link
             href="/Ivasiuta Aleksei CV. Senior Software Engineer.pdf"
             download
             className="nav-link inline-flex items-center gap-1.5 text-sm font-medium text-text-secondary transition-colors hover:text-foreground"
           >
             <FiDownload size={14} />
-            CV
+            {dictionaries[locale].ui.cv}
           </Link>
         </div>
       </div>

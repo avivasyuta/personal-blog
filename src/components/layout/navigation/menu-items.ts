@@ -1,19 +1,22 @@
+import type { Dictionary } from '@/src/i18n/dictionaries';
+
 type MenuItem = {
-  name: string;
+  key: keyof Dictionary['ui']['nav'];
   link: string;
 };
 
+// Links without the language prefix; each menu adds the prefix of the page it is on
 export const menuItems: MenuItem[] = [
   {
-    name: 'About',
+    key: 'about',
     link: '/',
   },
   {
-    name: 'Projects',
+    key: 'projects',
     link: '/projects',
   },
   {
-    name: 'Blog',
+    key: 'blog',
     link: '/blog',
   },
 ];

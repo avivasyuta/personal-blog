@@ -1,22 +1,26 @@
 import Image from 'next/image';
+import { dictionaries } from '@/src/i18n/dictionaries';
+import type { Locale } from '@/src/i18n/locales';
 import { SectionHeading } from './section-heading';
 
 const stats = [
   {
     value: '10+',
-    label: 'Years of experience',
+    key: 'experience',
   },
   {
     value: '11+',
-    label: 'Technologies',
+    key: 'technologies',
   },
   {
     value: '∞',
-    label: 'Cups of coffee',
+    key: 'coffee',
   },
-];
+] as const;
 
-export function AboutSection() {
+export function AboutSection({ locale }: { locale: Locale }) {
+  const strings = dictionaries[locale].home.about;
+
   return (
     <section
       id="about"
@@ -28,7 +32,7 @@ export function AboutSection() {
             <div className="relative aspect-[4/5] w-full md:aspect-auto md:h-auto md:min-h-115 md:w-95 lg:w-110">
               <Image
                 src="/photos/avatar.jpg"
-                alt="Fullpose of Aleksei Ivasiuta"
+                alt={strings.photoAlt}
                 fill
                 className="rounded-3xl object-cover -scale-x-100"
               />
@@ -37,37 +41,23 @@ export function AboutSection() {
 
           <div className="flex max-w-xl flex-col justify-center gap-6">
             <SectionHeading
-              label="About"
-              title="A little bit about me"
+              label={strings.label}
+              title={strings.title}
             />
 
             <div className="flex flex-col gap-4 text-text-secondary text-base leading-relaxed">
-              <p>
-                I&apos;m a developer who genuinely loves what he does. Over 10 years in and I still get that spark when
-                starting a new project or solving a tricky problem. I work primarily with React, Node.js, and Go,
-                building things that are fast, look great, and actually work well for real people.
-              </p>
-
-              <p>
-                When I&apos;m not coding, you&apos;ll probably find me exploring new tools and technologies, tinkering
-                with side projects, or traveling the world. I&apos;ve visited 20+ countries and counting. I&apos;m a
-                firm believer that the best developers are the ones who never stop being curious.
-              </p>
-
-              <p>
-                I care a lot about the details: clean code, smooth animations, pixel-perfect layouts. The kind of stuff
-                users might not consciously notice, but definitely feel. That&apos;s what makes the difference between
-                something good and something great.
-              </p>
+              {strings.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
             </div>
 
             <dl className="grid grid-cols-3 gap-4 border-t border-white/10 pt-6">
               {stats.map((stat) => (
                 <div
-                  key={stat.label}
+                  key={stat.key}
                   className="flex flex-col gap-1"
                 >
-                  <dt className="order-last text-sm text-text-secondary">{stat.label}</dt>
+                  <dt className="order-last text-sm text-text-secondary">{strings.stats[stat.key]}</dt>
                   <dd className="text-gradient-accent text-4xl font-bold tracking-tight md:text-5xl">{stat.value}</dd>
                 </div>
               ))}

@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import { dictionaries } from '@/src/i18n/dictionaries';
+import type { Locale } from '@/src/i18n/locales';
 import { SectionHeading } from './section-heading';
 
 type Skill = {
@@ -61,13 +63,15 @@ const skills: Skill[] = [
 ];
 
 // A loose row of chips rather than a grid of big cards: the stack is context, not the main story
-export function SkillsSection() {
+export function SkillsSection({ locale }: { locale: Locale }) {
+  const strings = dictionaries[locale].home.skills;
+
   return (
     <section className="w-full py-14 md:py-28">
       <div className="mx-auto flex w-full max-w-7xl flex-col items-center gap-10 px-4 md:gap-14 md:px-8">
         <SectionHeading
-          label="Tech stack"
-          title="Skills & technologies"
+          label={strings.label}
+          title={strings.title}
           align="center"
         />
 

@@ -6,10 +6,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { FiArrowRight } from 'react-icons/fi';
 import { cn, externalLinkProps } from '@/src/lib/utils';
+import { dictionaries } from '@/src/i18n/dictionaries';
+import type { Locale } from '@/src/i18n/locales';
 import { ShowcaseBackdrop, ShowcaseWatermark } from './showcase-backdrop';
 
 type ProjectShowcaseProps = {
   projects: Project[];
+  locale: Locale;
 };
 
 // How long the old project takes to leave before the new one comes in; matches `.showcase-reveal` leaving in CSS
@@ -19,7 +22,8 @@ const swipeThreshold = 50;
 
 // One project at a time across the whole page, switched by the tabs, the keyboard or a swipe.
 // It moves on by itself while nobody is pointing at it: the active tab's progress bar ends and starts the next project
-export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
+export function ProjectShowcase({ projects, locale }: ProjectShowcaseProps) {
+  const strings = dictionaries[locale].projects;
   const [activeIndex, setActiveIndex] = useState(0);
   const [isLeaving, setIsLeaving] = useState(false);
   // 1 when moving forward, -1 back; slides the preview in from the matching side
@@ -77,7 +81,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Projects"
+      aria-label={strings.carouselLabel}
       data-leaving={isLeaving || undefined}
       className="showcase relative isolate -mt-17 flex min-h-[100svh] flex-col overflow-hidden pt-17"
       style={{ '--accent': project.accent, '--dir': direction } as CSSProperties}
@@ -95,7 +99,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
         <div
           ref={tabListRef}
           role="tablist"
-          aria-label="Choose a project"
+          aria-label={strings.chooseProject}
           onKeyDown={handleTabKeyDown}
           className="relative z-10 -mx-4 flex gap-2 overflow-x-auto px-4 py-4 [scrollbar-width:none] md:mx-0 md:px-0 md:py-6"
         >
@@ -200,7 +204,7 @@ export function ProjectShowcase({ projects }: ProjectShowcaseProps) {
                 {...externalLinkProps(project.link)}
                 className="group/link inline-flex items-center gap-2 rounded-full white-pill px-6 py-3 text-sm font-semibold text-black shadow-[0_12px_32px_-16px_rgba(0,0,0,0.7)]"
               >
-                Explore {project.name}
+                {strings.explore(project.name)}
                 <FiArrowRight
                   size={16}
                   className="transition-transform group-hover/link:translate-x-1"

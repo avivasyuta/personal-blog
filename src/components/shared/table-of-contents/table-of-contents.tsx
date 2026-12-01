@@ -8,9 +8,11 @@ const ACTIVE_OFFSET = 120;
 
 type TableOfContentsProps = {
   headings: Heading[];
+  // "On this page" in the page's language
+  label: string;
 };
 
-export function TableOfContents({ headings }: TableOfContentsProps) {
+export function TableOfContents({ headings, label }: TableOfContentsProps) {
   const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -50,10 +52,10 @@ export function TableOfContents({ headings }: TableOfContentsProps) {
 
   return (
     <nav
-      aria-label="On this page"
+      aria-label={label}
       className="sticky top-24 flex flex-col gap-3"
     >
-      <p className="text-xs font-medium tracking-[0.14em] text-text-tertiary uppercase">On this page</p>
+      <p className="text-xs font-medium tracking-[0.14em] text-text-tertiary uppercase">{label}</p>
 
       <ul className="flex flex-col border-l border-white/10">
         {headings.map((heading) => {

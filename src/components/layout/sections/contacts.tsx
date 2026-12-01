@@ -1,12 +1,16 @@
 import type { CSSProperties } from 'react';
 import { ShowcaseBackdrop } from '@/src/components/shared/project-showcase';
 import { EmailButton } from '@/src/components/shared/email-button';
+import { dictionaries } from '@/src/i18n/dictionaries';
+import type { Locale } from '@/src/i18n/locales';
 import { SocialLinks } from './social-links';
 
 const email = 'avivasyuta@gmail.com';
 
 // Closes the page with the same orange banner it opens with
-export function ContactsSection() {
+export function ContactsSection({ locale }: { locale: Locale }) {
+  const strings = dictionaries[locale].home.contacts;
+
   return (
     <section
       id="contacts"
@@ -19,16 +23,16 @@ export function ContactsSection() {
         <ShowcaseBackdrop fadesOut={false} />
 
         <div className="flex flex-col items-center gap-4">
-          <p className="text-xs font-medium tracking-[0.14em] text-white/70 uppercase">Get in touch</p>
+          <p className="text-xs font-medium tracking-[0.14em] text-white/70 uppercase">{strings.label}</p>
           <h2 className="max-w-3xl text-4xl font-bold tracking-tight text-white text-balance md:text-6xl">
-            Looking for a developer or want to connect?
+            {strings.title}
           </h2>
         </div>
 
         <div className="flex flex-col items-center gap-4 sm:flex-row">
           <EmailButton email={email} />
 
-          <SocialLinks />
+          <SocialLinks locale={locale} />
         </div>
       </div>
     </section>
