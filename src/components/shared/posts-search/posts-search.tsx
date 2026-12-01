@@ -7,17 +7,22 @@ import { Input } from '@/src/components/ui/input';
 import { Select } from '@/src/components/ui/select';
 import { MultiSelect } from '@/src/components/ui/multi-select';
 import { Button } from '@/src/components/ui/button';
+import { dictionaries } from '@/src/i18n/dictionaries';
+import type { Locale } from '@/src/i18n/locales';
 
 type PostSearchProps = {
   onChange: (newValue: PostsFilter) => void;
   value: PostsFilter;
   availableTags?: string[];
+  locale: Locale;
 };
 
 const complexities: Complexity[] = ['easy', 'medium', 'hard'];
-const complexityOptions = complexities.map((c) => ({ value: c, label: c }));
 
-export function PostSearch({ value, onChange, availableTags = [] }: PostSearchProps) {
+export function PostSearch({ value, onChange, availableTags = [], locale }: PostSearchProps) {
+  const strings = dictionaries[locale].blog;
+  const complexityOptions = complexities.map((c) => ({ value: c, label: strings.complexities[c] }));
+
   const handleChangeQuery = (e: ChangeEvent<HTMLInputElement>) => {
     onChange({
       ...value,
@@ -41,7 +46,7 @@ export function PostSearch({ value, onChange, availableTags = [] }: PostSearchPr
 
         <Input
           type="text"
-          placeholder="Search posts..."
+          placeholder={strings.searchPlaceholder}
           value={value.query}
           onChange={handleChangeQuery}
           className="pl-10 pr-4 bg-surface border-border placeholder:text-text-tertiary focus-visible:border-primary"
@@ -53,7 +58,7 @@ export function PostSearch({ value, onChange, availableTags = [] }: PostSearchPr
           value={value.complexity}
           onChange={(v) => onChange({ ...value, complexity: v as Complexity })}
           onClear={() => onChange({ ...value, complexity: undefined })}
-          placeholder="Complexity"
+          placeholder={strings.complexity}
           options={complexityOptions}
         />
 
@@ -62,7 +67,7 @@ export function PostSearch({ value, onChange, availableTags = [] }: PostSearchPr
             value={value.tags}
             onChange={(tags) => onChange({ ...value, tags })}
             onClear={() => onChange({ ...value, tags: [] })}
-            placeholder="Tags"
+            placeholder={strings.tags}
             options={tagOptions}
           />
         )}
@@ -76,7 +81,7 @@ export function PostSearch({ value, onChange, availableTags = [] }: PostSearchPr
             className="ml-auto"
           >
             <FiTrash2 size={12} />
-            Clear all
+            {strings.clearAll}
           </Button>
         )}
       </div>

@@ -1,7 +1,10 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { usePathname } from 'next/navigation';
 import { Button } from '@/src/components/ui/button';
+import { dictionaries } from '@/src/i18n/dictionaries';
+import { localeFromPathname } from '@/src/i18n/locales';
 
 type ModalProps = {
   isOpen: boolean;
@@ -11,6 +14,8 @@ type ModalProps = {
 };
 
 export function Modal({ isOpen, onClose, title, children }: ModalProps) {
+  const strings = dictionaries[localeFromPathname(usePathname())].ui;
+
   return (
     <dialog
       className={`modal${isOpen ? ' modal-open' : ''}`}
@@ -30,7 +35,7 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
             onClick={onClose}
             variant="ghost"
             size="sm"
-            aria-label="Close modal"
+            aria-label={strings.closeModal}
           >
             ✕
           </Button>
@@ -49,9 +54,9 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
       >
         <button
           type="submit"
-          aria-label="Close modal backdrop"
+          aria-label={strings.closeModalBackdrop}
         >
-          Close
+          {strings.close}
         </button>
       </form>
     </dialog>

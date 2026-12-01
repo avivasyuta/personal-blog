@@ -3,18 +3,21 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { FiArrowRight, FiArrowUpRight } from 'react-icons/fi';
 import type { Project } from '@/src/types';
-import { projects } from '@/src/consts/projects';
+import { getProjects } from '@/src/consts/projects';
+import { dictionaries } from '@/src/i18n/dictionaries';
+import { localizedPath, type Locale } from '@/src/i18n/locales';
 import { cn, externalLinkProps } from '@/src/lib/utils';
 import { SectionHeading } from './section-heading';
 
 type ProjectCardProps = {
   project: Project;
   isFeatured?: boolean;
+  locale: Locale;
 };
 
 // A small version of the project's banner. The featured one spans the row with its preview beside the text;
 // the others are equal cards with the preview under the text, wide enough for a desktop app to show in full
-function ProjectCard({ project, isFeatured = false }: ProjectCardProps) {
+function ProjectCard({ project, isFeatured = false, locale }: ProjectCardProps) {
   return (
     <Link
       href={project.link}
@@ -75,7 +78,7 @@ function ProjectCard({ project, isFeatured = false }: ProjectCardProps) {
             <p className="hidden max-w-md text-sm leading-relaxed text-white/60 md:block">{project.description}</p>
 
             <span className="mt-4 hidden w-fit items-center gap-2 rounded-full white-pill px-6 py-3 text-sm font-semibold text-black md:inline-flex">
-              Explore {project.name}
+              {dictionaries[locale].projects.explore(project.name)}
               <FiArrowRight size={16} />
             </span>
           </>
@@ -101,8 +104,9 @@ function ProjectCard({ project, isFeatured = false }: ProjectCardProps) {
 }
 
 // Right under the greeting: Booply leads as a wide banner, the other projects follow as equal cards
-export function ProjectsSection() {
-  const [featured, ...others] = projects;
+export function ProjectsSection({ locale }: { locale: Locale }) {
+  const strings = dictionaries[locale].home.projects;
+  const [featured, ...others] = getProjects(locale);
 
   return (
     <section
@@ -112,44 +116,54 @@ export function ProjectsSection() {
       <div className="mx-auto flex w-full max-w-7xl flex-col gap-10 px-4 md:gap-14 md:px-8">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading
-            label="Projects"
-            title="Things I build on my own"
+            label={strings.label}
+            title={strings.title}
           />
 
-          <AllProjectsLink className="hidden md:inline-flex" />
+          <AllProjectsLink
+            locale={locale}
+            className="hidden md:inline-flex"
+          />
         </div>
 
         <div className="flex flex-col gap-5">
           <ProjectCard
             project={featured}
             isFeatured
+            locale={locale}
           />
 
           <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
             {others.map((project) => (
               <li key={project.name}>
-                <ProjectCard project={project} />
+                <ProjectCard
+                  project={project}
+                  locale={locale}
+                />
               </li>
             ))}
           </ul>
         </div>
 
-        <AllProjectsLink className="w-full md:hidden" />
+        <AllProjectsLink
+          locale={locale}
+          className="w-full md:hidden"
+        />
       </div>
     </section>
   );
 }
 
-function AllProjectsLink({ className }: { className?: string }) {
+function AllProjectsLink({ locale, className }: { locale: Locale; className?: string }) {
   return (
     <Link
-      href="/projects"
+      href={localizedPath(locale, '/projects')}
       className={cn(
         'group inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-6 text-base font-semibold text-foreground transition-colors hover:bg-white/10',
         className
       )}
     >
-      All projects
+      {dictionaries[locale].home.projects.allProjects}
       <FiArrowRight
         size={18}
         className="transition-transform group-hover:translate-x-1"

@@ -1,10 +1,12 @@
 import { Complexity } from '@/src/types';
 import { cn } from '@/src/lib/utils';
+import { dictionaries } from '@/src/i18n/dictionaries';
+import type { Locale } from '@/src/i18n/locales';
 
-const complexityConfig: Record<Complexity, { label: string; accent: string }> = {
-  easy: { label: 'Easy', accent: '#34d399' },
-  medium: { label: 'Medium', accent: '#fbbf24' },
-  hard: { label: 'Hard', accent: '#f87171' },
+const complexityConfig: Record<Complexity, { accent: string }> = {
+  easy: { accent: '#34d399' },
+  medium: { accent: '#fbbf24' },
+  hard: { accent: '#f87171' },
 };
 
 // A post takes the color of its difficulty, like a project takes its own; posts without one stay orange
@@ -14,10 +16,11 @@ export function complexityAccent(complexity?: Complexity) {
 
 type ComplexityBadgeProps = {
   complexity: Complexity;
+  locale: Locale;
   className?: string;
 };
 
-export function ComplexityBadge({ complexity, className }: ComplexityBadgeProps) {
+export function ComplexityBadge({ complexity, locale, className }: ComplexityBadgeProps) {
   const config = complexityConfig[complexity];
 
   return (
@@ -32,7 +35,7 @@ export function ComplexityBadge({ complexity, className }: ComplexityBadgeProps)
         className="size-2 rounded-full"
         style={{ backgroundColor: config.accent }}
       />
-      {config.label}
+      {dictionaries[locale].blog.complexities[complexity]}
     </span>
   );
 }

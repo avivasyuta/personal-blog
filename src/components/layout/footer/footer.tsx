@@ -1,4 +1,7 @@
-export function Footer() {
+import { dictionaries } from '@/src/i18n/dictionaries';
+import type { Locale } from '@/src/i18n/locales';
+
+export function Footer({ locale }: { locale: Locale }) {
   const year = new Date().getFullYear();
 
   return (
@@ -6,7 +9,7 @@ export function Footer() {
       <div className="flex items-center justify-center gap-1">
         <p className="text-text-secondary text-sm flex items-center">
           © &nbsp;
-          {year} | Designed&nbsp;and&nbsp;coded&nbsp;by Aleksei Ivasiuta
+          {year} | {dictionaries[locale].site.footer}
         </p>
       </div>
     </footer>

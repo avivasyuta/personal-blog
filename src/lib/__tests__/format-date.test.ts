@@ -15,3 +15,9 @@ describe('formatDate', () => {
     expect(formatDate('2022-03-10T00:00:00.000Z')).toBe('Mar 2022');
   });
 });
+
+describe('formatDate in Russian', () => {
+  it('formats a date without the year suffix', () => {
+    expect(formatDate('2024-01-15', 'ru')).toBe('янв. 2024');
+  });
+});
