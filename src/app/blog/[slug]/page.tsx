@@ -7,6 +7,7 @@ import { getAuthor } from '@/src/lib/authors';
 import { MDXContent } from '@/src/components/shared/mdx-content';
 import { ComplexityBadge, complexityAccent } from '@/src/components/shared/complexity-badge';
 import { PageBanner } from '@/src/components/shared/page-banner';
+import { TableOfContents } from '@/src/components/shared/table-of-contents';
 import { headingsOf } from '@/src/lib/headings';
 
 type Props = {
@@ -183,25 +184,7 @@ export default async function BlogPostPage({ params }: Props) {
 
         {headings.length > 1 && (
           <aside className="hidden lg:block">
-            <nav
-              aria-label="On this page"
-              className="sticky top-24 flex flex-col gap-3"
-            >
-              <p className="text-xs font-medium tracking-[0.14em] text-text-tertiary uppercase">On this page</p>
-
-              <ul className="flex flex-col border-l border-white/10">
-                {headings.map((heading) => (
-                  <li key={heading.id}>
-                    <a
-                      href={`#${heading.id}`}
-                      className="-ml-px block border-l border-transparent py-1.5 pl-4 text-sm text-text-secondary transition-colors hover:border-(--accent) hover:text-foreground"
-                    >
-                      {heading.text}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
+            <TableOfContents headings={headings} />
           </aside>
         )}
       </div>

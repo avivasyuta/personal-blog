@@ -13,7 +13,9 @@ export function Header() {
       setIsScrolled(window.scrollY > 30);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    // The browser may restore the scroll position on reload without firing a scroll event
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
