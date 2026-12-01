@@ -466,7 +466,9 @@ body::after {
   overflow-x: auto;
 }
 
-[data-rehype-pretty-code-figure] code {
+[data-rehype-pretty-code-figure] code,
+/* Raw <code> in MDX (used for formulas with <sup>/<sub>) skips the highlighter, so match its inline code look */
+.prose :not(pre) > code:not([data-language]) {
   font-family: var(--font-geist-mono), ui-monospace, monospace;
   font-size: 0.875rem;
   line-height: 1.7;

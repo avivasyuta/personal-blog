@@ -1,0 +1,64 @@
+<svg viewBox="0 0 890 298" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+<feMorphology radius="2" operator="dilate" in="SourceAlpha" result="spread"/>
+<feGaussianBlur in="spread" stdDeviation="5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.9765 0 0 0 0 0.4510 0 0 0 0 0.0863 0 0 0 0.15 0"/>
+<feBlend mode="normal" in="SourceGraphic"/>
+</filter>
+<filter id="glowBlue" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+<feMorphology radius="2" operator="dilate" in="SourceAlpha" result="spread"/>
+<feGaussianBlur in="spread" stdDeviation="5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.2196 0 0 0 0 0.7412 0 0 0 0 0.9725 0 0 0 0.15 0"/>
+<feBlend mode="normal" in="SourceGraphic"/>
+</filter>
+</defs>
+<text x="40" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="start">input</text>
+<text x="40" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="start">output</text>
+<text x="150.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">head</text>
+<circle cx="150.0" cy="70" r="25.5" fill="#F97316" fill-opacity="0.12" stroke="#F97316" filter="url(#glow)"/>
+<text x="150.0" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">1</text>
+<line x1="180.0" y1="70" x2="245.0" y2="70" stroke="#F97316" stroke-width="1.5"/>
+<path d="M236.0 63.7 L245.0 70 L236.0 76.3" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="275.0" cy="70" r="25.5" fill="#F97316" fill-opacity="0.12" stroke="#F97316" filter="url(#glow)"/>
+<text x="275.0" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">2</text>
+<line x1="305.0" y1="70" x2="370.0" y2="70" stroke="#F97316" stroke-width="1.5"/>
+<path d="M361.0 63.7 L370.0 70 L361.0 76.3" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="400.0" cy="70" r="25.5" fill="#F97316" fill-opacity="0.12" stroke="#F97316" filter="url(#glow)"/>
+<text x="400.0" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">3</text>
+<line x1="430.0" y1="70" x2="495.0" y2="70" stroke="#F97316" stroke-width="1.5"/>
+<path d="M486.0 63.7 L495.0 70 L486.0 76.3" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="525.0" cy="70" r="25.5" fill="#F97316" fill-opacity="0.12" stroke="#F97316" filter="url(#glow)"/>
+<text x="525.0" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">4</text>
+<line x1="555.0" y1="70" x2="620.0" y2="70" stroke="#F97316" stroke-width="1.5"/>
+<path d="M611.0 63.7 L620.0 70 L611.0 76.3" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="650.0" cy="70" r="25.5" fill="#F97316" fill-opacity="0.12" stroke="#F97316" filter="url(#glow)"/>
+<text x="650.0" y="78" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">5</text>
+<line x1="680.0" y1="70" x2="706.0" y2="70" stroke="#717171" stroke-width="1.5"/>
+<path d="M697.0 63.7 L706.0 70 L697.0 76.3" stroke="#717171" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="740.0" y="76" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#717171" text-anchor="middle">null</text>
+<text x="150.0" y="210" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">head</text>
+<circle cx="150.0" cy="250" r="25.5" fill="#F97316" fill-opacity="0.12" stroke="#F97316" filter="url(#glow)"/>
+<text x="150.0" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">5</text>
+<line x1="180.0" y1="250" x2="245.0" y2="250" stroke="#F97316" stroke-width="1.5"/>
+<path d="M236.0 243.7 L245.0 250 L236.0 256.3" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="275.0" cy="250" r="25.5" fill="#F97316" fill-opacity="0.12" stroke="#F97316" filter="url(#glow)"/>
+<text x="275.0" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">4</text>
+<line x1="305.0" y1="250" x2="370.0" y2="250" stroke="#F97316" stroke-width="1.5"/>
+<path d="M361.0 243.7 L370.0 250 L361.0 256.3" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="400.0" cy="250" r="25.5" fill="#F97316" fill-opacity="0.12" stroke="#F97316" filter="url(#glow)"/>
+<text x="400.0" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">3</text>
+<line x1="430.0" y1="250" x2="495.0" y2="250" stroke="#F97316" stroke-width="1.5"/>
+<path d="M486.0 243.7 L495.0 250 L486.0 256.3" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="525.0" cy="250" r="25.5" fill="#F97316" fill-opacity="0.12" stroke="#F97316" filter="url(#glow)"/>
+<text x="525.0" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">2</text>
+<line x1="555.0" y1="250" x2="620.0" y2="250" stroke="#F97316" stroke-width="1.5"/>
+<path d="M611.0 243.7 L620.0 250 L611.0 256.3" stroke="#F97316" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="650.0" cy="250" r="25.5" fill="#F97316" fill-opacity="0.12" stroke="#F97316" filter="url(#glow)"/>
+<text x="650.0" y="258" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">1</text>
+<line x1="680.0" y1="250" x2="706.0" y2="250" stroke="#717171" stroke-width="1.5"/>
+<path d="M697.0 243.7 L706.0 250 L697.0 256.3" stroke="#717171" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="740.0" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#717171" text-anchor="middle">null</text>
+<line x1="445.0" y1="122" x2="445.0" y2="190" stroke="#717171" stroke-width="1.5"/>
+<path d="M438.0 180 L445.0 190 L452.0 180" stroke="#717171" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

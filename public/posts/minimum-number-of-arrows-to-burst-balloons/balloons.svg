@@ -1,0 +1,98 @@
+<svg viewBox="0 0 890 657.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="glow0" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+<feMorphology radius="2" operator="dilate" in="SourceAlpha" result="spread"/>
+<feGaussianBlur in="spread" stdDeviation="6"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.2196 0 0 0 0 0.7412 0 0 0 0 0.9725 0 0 0 0.2 0"/>
+<feBlend mode="normal" in="SourceGraphic"/>
+</filter>
+<filter id="glow1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+<feMorphology radius="2" operator="dilate" in="SourceAlpha" result="spread"/>
+<feGaussianBlur in="spread" stdDeviation="6"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.6549 0 0 0 0 0.5451 0 0 0 0 0.9804 0 0 0 0.2 0"/>
+<feBlend mode="normal" in="SourceGraphic"/>
+</filter>
+<filter id="glow2" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+<feMorphology radius="2" operator="dilate" in="SourceAlpha" result="spread"/>
+<feGaussianBlur in="spread" stdDeviation="6"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.2039 0 0 0 0 0.8275 0 0 0 0 0.6000 0 0 0 0.2 0"/>
+<feBlend mode="normal" in="SourceGraphic"/>
+</filter>
+<filter id="glow3" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+<feMorphology radius="2" operator="dilate" in="SourceAlpha" result="spread"/>
+<feGaussianBlur in="spread" stdDeviation="6"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.9765 0 0 0 0 0.4510 0 0 0 0 0.0863 0 0 0 0.2 0"/>
+<feBlend mode="normal" in="SourceGraphic"/>
+</filter>
+</defs>
+<line x1="105" y1="458.25" x2="105" y2="611.5" stroke="#717171" stroke-opacity="0.5" stroke-dasharray="3 5"/>
+<line x1="330" y1="458.25" x2="330" y2="611.5" stroke="#717171" stroke-opacity="0.5" stroke-dasharray="3 5"/>
+<line x1="150" y1="191.5" x2="150" y2="611.5" stroke="#717171" stroke-opacity="0.5" stroke-dasharray="3 5"/>
+<line x1="420" y1="191.5" x2="420" y2="611.5" stroke="#717171" stroke-opacity="0.5" stroke-dasharray="3 5"/>
+<line x1="375" y1="458.25" x2="375" y2="611.5" stroke="#717171" stroke-opacity="0.5" stroke-dasharray="3 5"/>
+<line x1="600" y1="458.25" x2="600" y2="611.5" stroke="#717171" stroke-opacity="0.5" stroke-dasharray="3 5"/>
+<line x1="510" y1="191.5" x2="510" y2="611.5" stroke="#717171" stroke-opacity="0.5" stroke-dasharray="3 5"/>
+<line x1="780" y1="191.5" x2="780" y2="611.5" stroke="#717171" stroke-opacity="0.5" stroke-dasharray="3 5"/>
+<line x1="40" y1="611.5" x2="825" y2="611.5" stroke="#717171"/>
+<text x="843" y="617.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" fill="#717171" text-anchor="middle">x</text>
+<line x1="60" y1="606.5" x2="60" y2="616.5" stroke="#717171"/>
+<text x="60" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">0</text>
+<line x1="105" y1="606.5" x2="105" y2="616.5" stroke="#717171"/>
+<text x="105" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">1</text>
+<line x1="150" y1="606.5" x2="150" y2="616.5" stroke="#717171"/>
+<text x="150" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">2</text>
+<line x1="195" y1="606.5" x2="195" y2="616.5" stroke="#717171"/>
+<text x="195" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">3</text>
+<line x1="240" y1="606.5" x2="240" y2="616.5" stroke="#717171"/>
+<text x="240" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">4</text>
+<line x1="285" y1="606.5" x2="285" y2="616.5" stroke="#717171"/>
+<text x="285" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">5</text>
+<line x1="330" y1="606.5" x2="330" y2="616.5" stroke="#717171"/>
+<text x="330" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">6</text>
+<line x1="375" y1="606.5" x2="375" y2="616.5" stroke="#717171"/>
+<text x="375" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">7</text>
+<line x1="420" y1="606.5" x2="420" y2="616.5" stroke="#717171"/>
+<text x="420" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">8</text>
+<line x1="465" y1="606.5" x2="465" y2="616.5" stroke="#717171"/>
+<text x="465" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">9</text>
+<line x1="510" y1="606.5" x2="510" y2="616.5" stroke="#717171"/>
+<text x="510" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">10</text>
+<line x1="555" y1="606.5" x2="555" y2="616.5" stroke="#717171"/>
+<text x="555" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">11</text>
+<line x1="600" y1="606.5" x2="600" y2="616.5" stroke="#717171"/>
+<text x="600" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">12</text>
+<line x1="645" y1="606.5" x2="645" y2="616.5" stroke="#717171"/>
+<text x="645" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">13</text>
+<line x1="690" y1="606.5" x2="690" y2="616.5" stroke="#717171"/>
+<text x="690" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">14</text>
+<line x1="735" y1="606.5" x2="735" y2="616.5" stroke="#717171"/>
+<text x="735" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">15</text>
+<line x1="780" y1="606.5" x2="780" y2="616.5" stroke="#717171"/>
+<text x="780" y="641.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">16</text>
+<path d="M217.5 567.5 q-6 7 0 13 q6 7 0 13" stroke="#38BDF8" stroke-opacity="0.6" stroke-linecap="round"/>
+<ellipse cx="217.5" cy="458.25" rx="112.0" ry="100.75" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" filter="url(#glow0)"/>
+<ellipse cx="166.875" cy="412.6875" rx="18.0" ry="12.15" transform="rotate(-25 166.875 412.6875)" fill="#38BDF8" fill-opacity="0.25"/>
+<path d="M210.5 568.5 L217.5 559.5 L224.5 568.5 Z" fill="#38BDF8" fill-opacity="0.4" stroke="#38BDF8" stroke-linejoin="round"/>
+<text x="217.5" y="465.25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#38BDF8" text-anchor="middle">[1, 6]</text>
+<path d="M285.0 321.0 q-6 7 0 13 q6 7 0 13" stroke="#A78BFA" stroke-opacity="0.6" stroke-linecap="round"/>
+<ellipse cx="285.0" cy="191.5" rx="134.5" ry="121.0" fill="#A78BFA" fill-opacity="0.12" stroke="#A78BFA" filter="url(#glow1)"/>
+<ellipse cx="224.25" cy="136.825" rx="21.6" ry="14.58" transform="rotate(-25 224.25 136.825)" fill="#A78BFA" fill-opacity="0.25"/>
+<path d="M278.0 322.0 L285.0 313.0 L292.0 322.0 Z" fill="#A78BFA" fill-opacity="0.4" stroke="#A78BFA" stroke-linejoin="round"/>
+<text x="285.0" y="198.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#A78BFA" text-anchor="middle">[2, 8]</text>
+<path d="M487.5 567.5 q-6 7 0 13 q6 7 0 13" stroke="#34D399" stroke-opacity="0.6" stroke-linecap="round"/>
+<ellipse cx="487.5" cy="458.25" rx="112.0" ry="100.75" fill="#34D399" fill-opacity="0.12" stroke="#34D399" filter="url(#glow2)"/>
+<ellipse cx="436.875" cy="412.6875" rx="18.0" ry="12.15" transform="rotate(-25 436.875 412.6875)" fill="#34D399" fill-opacity="0.25"/>
+<path d="M480.5 568.5 L487.5 559.5 L494.5 568.5 Z" fill="#34D399" fill-opacity="0.4" stroke="#34D399" stroke-linejoin="round"/>
+<text x="487.5" y="465.25" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#34D399" text-anchor="middle">[7, 12]</text>
+<path d="M645.0 321.0 q-6 7 0 13 q6 7 0 13" stroke="#F97316" stroke-opacity="0.6" stroke-linecap="round"/>
+<ellipse cx="645.0" cy="191.5" rx="134.5" ry="121.0" fill="#F97316" fill-opacity="0.12" stroke="#F97316" filter="url(#glow3)"/>
+<ellipse cx="584.25" cy="136.825" rx="21.6" ry="14.58" transform="rotate(-25 584.25 136.825)" fill="#F97316" fill-opacity="0.25"/>
+<path d="M638.0 322.0 L645.0 313.0 L652.0 322.0 Z" fill="#F97316" fill-opacity="0.4" stroke="#F97316" stroke-linejoin="round"/>
+<text x="645.0" y="198.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#F97316" text-anchor="middle">[10, 16]</text>
+<line x1="330" y1="611.5" x2="330" y2="56" stroke="#D4D4D4" stroke-width="2.5"/>
+<path d="M321 68 L330 50 L339 68" stroke="#D4D4D4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="330" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#D4D4D4" text-anchor="middle">arrow 1: x = 6</text>
+<line x1="600" y1="611.5" x2="600" y2="56" stroke="#D4D4D4" stroke-width="2.5"/>
+<path d="M591 68 L600 50 L609 68" stroke="#D4D4D4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="600" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#D4D4D4" text-anchor="middle">arrow 2: x = 12</text>
+</svg>

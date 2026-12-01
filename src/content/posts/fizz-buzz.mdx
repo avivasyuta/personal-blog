@@ -1,0 +1,82 @@
+---
+title: Fizz Buzz
+date: 2023-12-01
+excerpt: 'LeetCode 412: Build an array of strings for numbers from 1 to n following the classic FizzBuzz rules.'
+complexity: easy
+original_url: https://leetcode.com/problems/fizz-buzz/
+tags:
+  - math
+  - string
+---
+
+## Problem Description
+
+You are given an integer `n`.
+Write a function that takes `n` and returns an array of strings `answer` built according to the following rules:
+
+- `answer[i] == "FizzBuzz"` if `i` is divisible by both 3 and 5;
+- `answer[i] == "Fizz"` if `i` is divisible by 3 only;
+- `answer[i] == "Buzz"` if `i` is divisible by 5 only;
+- `answer[i] == i` in all other cases.
+
+## Constraints
+
+The value of `n` is in the range from 1 to 10<sup>4</sup>.
+
+## Examples
+
+<Tabs>
+  <Tab label="Example #1">
+    **Input**: `3`
+
+    **Answer**: `["1","2","Fizz"]`
+
+  </Tab>
+  <Tab label="Example #2">
+    **Input**: `5`
+
+    **Answer**: `["1","2","Fizz","4","Buzz"]`
+
+  </Tab>
+  <Tab label="Example #3">
+    **Input**: `14`
+
+    **Answer**: `["1","2","Fizz","4","Buzz","Fizz","7","8","Fizz","Buzz","11","Fizz","13","14","FizzBuzz"]`
+
+  </Tab>
+</Tabs>
+
+## Solution
+
+To solve the problem, we run a loop from 1 to `n` and check 4 mutually exclusive conditions on each iteration.
+If a condition holds, we append the corresponding string to the result array.
+
+```typescript
+export const fizzBuzz = (n: number): string[] => {
+  const res: string[] = [];
+
+  for (let i = 1; i <= n; i++) {
+    if (i % 3 == 0 && i % 5 == 0) {
+      res.push('FizzBuzz');
+    } else if (i % 3 == 0) {
+      res.push('Fizz');
+    } else if (i % 5 == 0) {
+      res.push('Buzz');
+    } else {
+      res.push(String(i));
+    }
+  }
+
+  return res;
+};
+```
+
+### Complexity Analysis
+
+**Time Complexity**
+
+The time complexity is linear: `O(n)`, since we iterate from 1 to `n`.
+
+**Space Complexity**
+
+The space complexity is constant: `O(1)`, since we don't create any additional variables besides the answer.

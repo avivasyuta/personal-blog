@@ -1,0 +1,92 @@
+<svg viewBox="0 0 1200 410" fill="none" xmlns="http://www.w3.org/2000/svg">
+<text x="482.0" y="40" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">Lowest set bit</text>
+<line x1="482.0" y1="50" x2="482.0" y2="82.0" stroke="#F97316"/>
+<text x="206" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#717171" text-anchor="end">n = 58</text>
+<rect x="230.5" y="82.5" width="335" height="55" rx="10" fill="#F97316" fill-opacity="0.1" stroke="#F97316"/>
+<text x="258.0" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="286.5" y1="83.0" x2="286.5" y2="137.0" stroke="#F97316"/>
+<text x="314.0" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="342.5" y1="83.0" x2="342.5" y2="137.0" stroke="#F97316"/>
+<text x="370.0" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="398.5" y1="83.0" x2="398.5" y2="137.0" stroke="#F97316"/>
+<text x="426.0" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<line x1="454.5" y1="83.0" x2="454.5" y2="137.0" stroke="#F97316"/>
+<rect x="455" y="83.0" width="55" height="54" fill="#F97316" fill-opacity="0.35"/>
+<text x="482.0" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="510.5" y1="83.0" x2="510.5" y2="137.0" stroke="#F97316"/>
+<text x="538.0" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<text x="206" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#717171" text-anchor="end">n-1 = 57</text>
+<rect x="230.5" y="182.5" width="335" height="55" rx="10" fill="#F97316" fill-opacity="0.1" stroke="#F97316"/>
+<text x="258.0" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="286.5" y1="183.0" x2="286.5" y2="237.0" stroke="#F97316"/>
+<text x="314.0" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="342.5" y1="183.0" x2="342.5" y2="237.0" stroke="#F97316"/>
+<text x="370.0" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="398.5" y1="183.0" x2="398.5" y2="237.0" stroke="#F97316"/>
+<text x="426.0" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<line x1="454.5" y1="183.0" x2="454.5" y2="237.0" stroke="#F97316"/>
+<text x="482.0" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<line x1="510.5" y1="183.0" x2="510.5" y2="237.0" stroke="#F97316"/>
+<text x="538.0" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<text x="206" y="318" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#717171" text-anchor="end">n&amp;(n-1) = 56</text>
+<rect x="230.5" y="282.5" width="335" height="55" rx="10" fill="#F97316" fill-opacity="0.1" stroke="#F97316"/>
+<text x="258.0" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="286.5" y1="283.0" x2="286.5" y2="337.0" stroke="#F97316"/>
+<text x="314.0" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="342.5" y1="283.0" x2="342.5" y2="337.0" stroke="#F97316"/>
+<text x="370.0" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="398.5" y1="283.0" x2="398.5" y2="337.0" stroke="#F97316"/>
+<text x="426.0" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<line x1="454.5" y1="283.0" x2="454.5" y2="337.0" stroke="#F97316"/>
+<rect x="455" y="283.0" width="55" height="54" fill="#F97316" fill-opacity="0.35"/>
+<text x="482.0" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<line x1="510.5" y1="283.0" x2="510.5" y2="337.0" stroke="#F97316"/>
+<text x="538.0" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<line x1="482.0" y1="338.0" x2="482.0" y2="370" stroke="#F97316"/>
+<text x="482.0" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">Flips to 0</text>
+<text x="1026.0" y="40" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">Lowest set bit</text>
+<line x1="1026.0" y1="50" x2="1026.0" y2="82.0" stroke="#F97316"/>
+<text x="806" y="118" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#717171" text-anchor="end">n = 52</text>
+<rect x="830.5" y="82.5" width="335" height="55" rx="10" fill="#F97316" fill-opacity="0.1" stroke="#F97316"/>
+<text x="858.0" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="886.5" y1="83.0" x2="886.5" y2="137.0" stroke="#F97316"/>
+<text x="914.0" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="942.5" y1="83.0" x2="942.5" y2="137.0" stroke="#F97316"/>
+<text x="970.0" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<line x1="998.5" y1="83.0" x2="998.5" y2="137.0" stroke="#F97316"/>
+<rect x="999" y="83.0" width="55" height="54" fill="#F97316" fill-opacity="0.35"/>
+<text x="1026.0" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="1054.5" y1="83.0" x2="1054.5" y2="137.0" stroke="#F97316"/>
+<text x="1082.0" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<line x1="1110.5" y1="83.0" x2="1110.5" y2="137.0" stroke="#F97316"/>
+<text x="1138.0" y="120" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<text x="806" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#717171" text-anchor="end">n-1 = 51</text>
+<rect x="830.5" y="182.5" width="335" height="55" rx="10" fill="#F97316" fill-opacity="0.1" stroke="#F97316"/>
+<text x="858.0" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="886.5" y1="183.0" x2="886.5" y2="237.0" stroke="#F97316"/>
+<text x="914.0" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="942.5" y1="183.0" x2="942.5" y2="237.0" stroke="#F97316"/>
+<text x="970.0" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<line x1="998.5" y1="183.0" x2="998.5" y2="237.0" stroke="#F97316"/>
+<text x="1026.0" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<line x1="1054.5" y1="183.0" x2="1054.5" y2="237.0" stroke="#F97316"/>
+<text x="1082.0" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="1110.5" y1="183.0" x2="1110.5" y2="237.0" stroke="#F97316"/>
+<text x="1138.0" y="220" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<text x="806" y="318" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#717171" text-anchor="end">n&amp;(n-1) = 48</text>
+<rect x="830.5" y="282.5" width="335" height="55" rx="10" fill="#F97316" fill-opacity="0.1" stroke="#F97316"/>
+<text x="858.0" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="886.5" y1="283.0" x2="886.5" y2="337.0" stroke="#F97316"/>
+<text x="914.0" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<line x1="942.5" y1="283.0" x2="942.5" y2="337.0" stroke="#F97316"/>
+<text x="970.0" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<line x1="998.5" y1="283.0" x2="998.5" y2="337.0" stroke="#F97316"/>
+<rect x="999" y="283.0" width="55" height="54" fill="#F97316" fill-opacity="0.35"/>
+<text x="1026.0" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<line x1="1054.5" y1="283.0" x2="1054.5" y2="337.0" stroke="#F97316"/>
+<text x="1082.0" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<line x1="1110.5" y1="283.0" x2="1110.5" y2="337.0" stroke="#F97316"/>
+<text x="1138.0" y="320" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">0</text>
+<line x1="1026.0" y1="338.0" x2="1026.0" y2="370" stroke="#F97316"/>
+<text x="1026.0" y="392" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">Flips to 0</text>
+</svg>

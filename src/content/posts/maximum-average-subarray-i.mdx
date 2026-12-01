@@ -1,0 +1,85 @@
+---
+title: Maximum average subarray I
+date: 2024-05-10
+excerpt: 'LeetCode 643: Find the contiguous subarray of length k with the maximum average value using a sliding window.'
+complexity: easy
+original_url: https://leetcode.com/problems/maximum-average-subarray-i/
+tags:
+  - array
+  - sliding window
+---
+
+## Problem Description
+
+You are given an integer array `nums` of `n` elements and an integer `k`.
+Find a contiguous subarray of length `k` with the maximum average value and return that value.
+
+Any answer with a calculation error less than 10<sup>-5</sup> is accepted.
+
+## Constraints
+
+- `k` is guaranteed to be less than or equal to the length of `nums`
+- The number of elements is in the range from 1 to 10<sup>5</sup>
+- Each element is in the range from -10<sup>4</sup> to 10<sup>4</sup>
+
+## Examples
+
+<Tabs>
+  <Tab label="Example #1">
+    **Input**: `nums = [1,12,-5,-6,50,3], k = 4`
+
+    **Answer**: `12.75`
+
+  </Tab>
+  <Tab label="Example #2">
+    **Input**: `nums = [5], k = 1`
+
+    **Answer**: `5`
+
+  </Tab>
+</Tabs>
+
+## Solution
+
+We'll use the sliding window technique.
+
+First, we compute the sum of the first `k` elements, effectively pre-filling a sliding window of length `k`.
+Then we create a variable `maxSum` that holds the maximum subarray sum and initialize it with the sum of the first `k` elements.
+
+Next, we iterate over the array starting from element `k` up to the end.
+On each iteration we subtract from the window sum the element leaving the window on the left and add the element entering it on the right.
+Then we compare the current window sum with the maximum and update `maxSum` if the current one is greater.
+
+After all iterations, `maxSum` holds the maximum sum of a subarray of length `k`.
+Finally, we divide this sum by `k` to get the average value of the subarray.
+
+```typescript
+export const findMaxAverage = (nums: number[], k: number): number => {
+  let sum = 0;
+
+  for (let i = 0; i < k; i++) {
+    sum += nums[i];
+  }
+
+  let maxSum = sum;
+
+  for (let i = k; i < nums.length; i++) {
+    sum = sum + nums[i] - nums[i - k];
+    if (sum > maxSum) {
+      maxSum = sum;
+    }
+  }
+
+  return maxSum / k;
+};
+```
+
+### Complexity Analysis
+
+**Time Complexity**
+
+`O(n)`, since we iterate over all elements of the array.
+
+**Space Complexity**
+
+`O(1)`, since we don't allocate memory that depends on the array length.

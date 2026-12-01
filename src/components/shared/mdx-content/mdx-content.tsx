@@ -33,6 +33,8 @@ export function MDXContent({ source }: MDXContentProps) {
                 {
                   theme: 'vitesse-dark',
                   keepBackground: false,
+                  // Run plain fences through the highlighter too, so they get the same block styles
+                  defaultLang: 'plaintext',
                 },
               ],
             ],

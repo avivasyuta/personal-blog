@@ -1,0 +1,120 @@
+---
+title: Equal row and column pairs
+date: 2024-06-17
+excerpt: 'LeetCode 2352: Count pairs of equal rows and columns in a square matrix using a hash table.'
+complexity: medium
+original_url: https://leetcode.com/problems/equal-row-and-column-pairs/description/
+tags:
+  - matrix
+  - hash table
+---
+
+## Problem Description
+
+You are given an `n x n` matrix `grid` of positive integers.
+
+Count the number of pairs <code>(r<sub>i</sub>, c<sub>j</sub>)</code> such that row <code>r<sub>i</sub></code>
+equals column <code>c<sub>j</sub></code>.
+
+A row and a column are considered equal if they contain the same elements in the same order.
+
+## Constraints
+
+- `n` is in the range from 1 to 200
+- Each matrix element is in the range from 1 to 10<sup>5</sup>
+
+## Examples
+
+<Tabs>
+  <Tab label="Example #1">
+    ![Example 1](/posts/equal-row-and-column-pairs/example-1.svg)
+
+    **Input**: `grid = [[3,2,1],[1,7,6],[2,7,7]]`
+
+    **Answer**: `1`
+
+    There is one equal pair:
+
+    - (Row 2, Column 1): `[2,7,7]`
+
+  </Tab>
+  <Tab label="Example #2">
+    ![Example 2](/posts/equal-row-and-column-pairs/example-2.svg)
+
+    **Input**: `grid = [[3,1,2,2],[1,4,4,5],[2,4,2,2],[2,4,2,2]]`
+
+    **Answer**: `3`
+
+    There are three equal pairs:
+
+    - (Row 0, Column 0): `[3,1,2,2]`
+    - (Row 2, Column 2): `[2,4,2,2]`
+    - (Row 3, Column 2): `[2,4,2,2]`
+
+  </Tab>
+</Tabs>
+
+## Solution
+
+To solve the problem, we need to count the pairs of rows and columns in the matrix that match.
+We do this in two passes: one over the rows and one over the columns.
+
+**Build a row count map:**
+
+- Initialize an empty hash table (an object in TypeScript) `countMap` that stores rows as keys and their counts as values.
+- Go over each row of the matrix. For each row, build a string key by concatenating all its elements separated by semicolons.
+- If the key already exists in `countMap`, increment its value by one. Otherwise, set the value to one.
+
+**Count matching columns:**
+
+- Initialize a counter `counter` that stores the total number of matching pairs.
+- Go over each column of the matrix. For each column, build a string key by concatenating its elements in order, separated by semicolons.
+- If the key exists in `countMap`, add its value from `countMap` to `counter`.
+
+After processing all columns, return `counter`, which equals the number of matching row and column pairs.
+
+```typescript
+export const equalPairs = (grid: number[][]): number => {
+  const countMap: Record<string, number> = {};
+  let counter = 0;
+
+  grid.forEach((row) => {
+    let key = '';
+
+    row.forEach((col) => {
+      key = `${key}${col};`;
+    });
+
+    if (countMap[key]) {
+      countMap[key]++;
+    } else {
+      countMap[key] = 1;
+    }
+  });
+
+  for (let j = 0; j < grid.length; j++) {
+    let key = '';
+
+    for (let i = 0; i < grid.length; i++) {
+      key = `${key}${grid[i][j]};`;
+    }
+
+    if (countMap[key]) {
+      counter += countMap[key];
+    }
+  }
+
+  return counter;
+};
+```
+
+### Complexity Analysis
+
+**Time Complexity**
+
+The solution has <code>O(n<sup>2</sup>)</code> time complexity, since we traverse the whole matrix twice.
+
+**Space Complexity**
+
+The space complexity is `O(n)`, since we create a hash table keyed by unique rows.
+In the worst case, its size is `n` if all rows of the matrix are unique.

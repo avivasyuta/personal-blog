@@ -1,0 +1,27 @@
+<svg viewBox="0 0 890 276" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+<feMorphology radius="2" operator="dilate" in="SourceAlpha" result="spread"/>
+<feGaussianBlur in="spread" stdDeviation="5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.976471 0 0 0 0 0.45098 0 0 0 0 0.0862745 0 0 0 0.15 0"/>
+<feBlend mode="normal" in="SourceGraphic"/>
+</filter>
+</defs>
+<text x="305" y="56" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">depth 1</text>
+<text x="305" y="144" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">depth 2</text>
+<text x="305" y="232" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">depth 3</text>
+<line x1="425.5" y1="67.2" x2="364.5" y2="120.8" stroke="#F97316"/>
+<line x1="464.5" y1="67.2" x2="525.5" y2="120.8" stroke="#F97316" stroke-width="2"/>
+<line x1="531.2" y1="160.0" x2="503.8" y2="204.0" stroke="#F97316" stroke-width="2"/>
+<line x1="558.8" y1="160.0" x2="586.2" y2="204.0" stroke="#F97316" stroke-width="2"/>
+<circle cx="445.0" cy="50" r="25.5" fill="#F97316" fill-opacity="0.35" stroke="#F97316" filter="url(#glow)"/>
+<text x="445.0" y="58" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">3</text>
+<circle cx="345.0" cy="138" r="25.5" fill="#F97316" fill-opacity="0.1" stroke="#F97316" filter="url(#glow)"/>
+<text x="345.0" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">9</text>
+<circle cx="545.0" cy="138" r="25.5" fill="#F97316" fill-opacity="0.35" stroke="#F97316" filter="url(#glow)"/>
+<text x="545.0" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">20</text>
+<circle cx="490.0" cy="226" r="25.5" fill="#F97316" fill-opacity="0.35" stroke="#F97316" filter="url(#glow)"/>
+<text x="490.0" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">15</text>
+<circle cx="600.0" cy="226" r="25.5" fill="#F97316" fill-opacity="0.35" stroke="#F97316" filter="url(#glow)"/>
+<text x="600.0" y="234" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" fill="#F97316" text-anchor="middle">7</text>
+</svg>

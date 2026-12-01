@@ -1,0 +1,228 @@
+---
+title: Pow(x, n)
+date: 2023-09-28
+excerpt: 'LeetCode 50: Implement exponentiation from brute force to fast O(log n) binary exponentiation.'
+complexity: medium
+original_url: https://leetcode.com/problems/powx-n/description/
+tags:
+  - math
+  - recursion
+---
+
+## Problem Description
+
+Write a function that raises a number `x` to the power `n`.
+
+Input: `x` (a floating-point number), `n` (an integer)
+
+Output: a floating-point number: the result of raising `x` to the power `n`
+
+## Constraints
+
+- -100.0 &lt; x &lt; 100.0
+- -2<sup>31</sup> &lt;= n &lt;= 2<sup>31</sup>-1
+- -10<sup>4</sup> &lt;= x<sup>n</sup> &lt;= 10<sup>4</sup>
+- When `x = 0`, `n` is non-negative
+
+## Examples
+
+<Tabs>
+  <Tab label="Example #1">
+    **Input**
+
+    ```
+    x = 2.00000
+    n = 10
+    ```
+
+    **Answer**: `1024.00000`
+
+  </Tab>
+  <Tab label="Example #2">
+    **Input**
+
+    ```
+    x = 2.10000
+    n = 3
+    ```
+
+    **Answer**: `9.26100`
+
+  </Tab>
+  <Tab label="Example #3">
+    **Input**
+
+    ```
+    x = 2.00000
+    n = -2
+    ```
+
+    **Answer**: `0.25000`
+
+  </Tab>
+</Tabs>
+
+## Brute force approach
+
+Since exponentiation is multiplying `x` by itself `n` times, a brute force solution can be written with a plain loop (for now, let's assume `n` is always > 0):
+
+```typescript
+let res = x;
+
+for (; n > 1; n--) {
+  res *= x;
+}
+
+return res;
+```
+
+To handle negative `n`, let's recall a property of powers: <code>x<sup>-n</sup> = 1 / x<sup>n</sup></code>.
+
+So we move raising to a positive power into a separate function.
+
+```typescript
+const powAbsNBruteforce = (x: number, n: number): number => {
+  if (n === 0) {
+    return 1;
+  }
+
+  if (n === 1) {
+    return x;
+  }
+
+  let res = x;
+
+  for (; n > 1; n--) {
+    res *= x;
+  }
+
+  return res;
+};
+```
+
+And in the main function we add a check for negative `n`.
+
+```typescript
+if (n < 0) {
+  return 1 / powAbsNBruteforce(x, -1 * n);
+}
+
+return powAbsNBruteforce(x, n);
+```
+
+The final solution:
+
+```typescript
+const powAbsNBruteforce = (x: number, n: number): number => {
+  if (n === 0) {
+    return 1;
+  }
+
+  if (n === 1) {
+    return x;
+  }
+
+  let res = x;
+
+  for (n; n > 1; n--) {
+    res *= x;
+  }
+
+  return res;
+};
+
+export const myPowBruteforce = (x: number, n: number): number => {
+  if (x === 1) {
+    return 1;
+  }
+
+  if (x == -1) {
+    if (n % 2 === 0) {
+      return 1;
+    }
+
+    return -1;
+  }
+
+  let res: number;
+
+  if (n < 0) {
+    res = 1 / powAbsNBruteforce(x, -1 * n);
+  } else {
+    res = powAbsNBruteforce(x, n);
+  }
+
+  return parseFloat(res.toFixed(5));
+};
+```
+
+### Complexity Analysis
+
+**Time Complexity**
+
+To compute the power we need `n` multiplications, so the complexity is `O(n)`.
+
+**Space Complexity**
+
+`O(1)`: the additional memory is constant.
+
+## Optimal approach
+
+We can reduce the number of multiplications by recalling another property of powers: <code>x<sup>n</sup> = (x \* x)<sup>n/2</sup></code>.
+
+For example, <code>2<sup>8</sup> = 4<sup>4</sup> = 16<sup>2</sup> = 256</code>.
+
+So we can rewrite our function recursively, remembering to handle odd powers separately:
+
+```typescript
+const powAbsN = (x: number, n: number): number => {
+  if (n === 0) {
+    return 1;
+  }
+
+  if (n === 1) {
+    return x;
+  }
+
+  if (n % 2 != 0) {
+    return powAbsN(x * x, Math.floor(n / 2)) * x;
+  }
+
+  return powAbsN(x * x, Math.floor(n / 2));
+};
+
+export const myPow = (x: number, n: number): number => {
+  if (x === 1) {
+    return 1;
+  }
+
+  if (x === -1) {
+    if (n % 2 === 0) {
+      return 1;
+    }
+
+    return -1;
+  }
+
+  let res: number;
+
+  if (n < 0) {
+    res = 1 / powAbsN(x, -1 * n);
+  } else {
+    res = powAbsN(x, n);
+  }
+
+  return parseFloat(res.toFixed(5));
+};
+```
+
+### Complexity Analysis
+
+**Time Complexity**
+
+With this approach, every recursion step squares the number, halving the number of required multiplications.
+So the overall complexity is `O(log n)`.
+
+**Space Complexity**
+
+`O(log n)`: the depth of the recursion stack.
