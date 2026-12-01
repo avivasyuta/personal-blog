@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import rehypePrettyCode from 'rehype-pretty-code';
+import remarkGfm from 'remark-gfm';
 import { Tabs, Tab } from '@/src/components/ui/tabs';
 import { CodeBlock } from '@/src/components/shared/code-block';
 import { MDXImage } from './mdx-image';
@@ -27,6 +28,8 @@ export function MDXContent({ source }: MDXContentProps) {
         components={components}
         options={{
           mdxOptions: {
+            // GitHub-flavoured Markdown: tables, strikethrough, task lists
+            remarkPlugins: [remarkGfm],
             rehypePlugins: [
               [
                 rehypePrettyCode,
