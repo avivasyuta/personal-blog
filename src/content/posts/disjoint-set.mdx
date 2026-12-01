@@ -1,6 +1,6 @@
 ---
 title: 'Disjoint Set: The one trick that makes Union-Find faster'
-date: 2025-02-19
+date: 2025-02-03
 excerpt: Learn how the Disjoint Set (Union-Find) data structure efficiently solves graph connectivity problems with find, union, and connected operations.
 complexity: medium
 tags:
@@ -39,9 +39,9 @@ For such problems, we can use the `Disjoint Set` data structure.
 
 A Disjoint Set should support three key operations:
 
-- `find(x int) int` — finds the root node of the set containing `x`.
-- `union(x int, y int)` — merges the sets containing `x` and `y`.
-- `connected(x int, y int)` — checks whether `x` and `y` belong to the same set.
+- `find(x int) int`: finds the root node of the set containing `x`.
+- `union(x int, y int)`: merges the sets containing `x` and `y`.
+- `connected(x int, y int)`: checks whether `x` and `y` belong to the same set.
 
 <div className="rounded-2xl border border-primary/30 bg-primary/10 shadow-[0_0_12px_var(--primary-glow)] text-primary px-6 my-10">
   I will demonstrate the implementation of the algorithm in the TypeScript programming language, however, it can easily

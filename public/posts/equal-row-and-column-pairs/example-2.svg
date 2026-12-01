@@ -1,0 +1,139 @@
+<svg viewBox="0 0 890 318" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+<feMorphology radius="2" operator="dilate" in="SourceAlpha" result="spread"/>
+<feGaussianBlur in="spread" stdDeviation="5"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.976471 0 0 0 0 0.45098 0 0 0 0 0.0862745 0 0 0 0.15 0"/>
+<feBlend mode="normal" in="SourceGraphic"/>
+</filter>
+<clipPath id="clip0"><rect x="54" y="44" width="224" height="224" rx="10"/></clipPath>
+<clipPath id="clip1"><rect x="333" y="44" width="224" height="224" rx="10"/></clipPath>
+<clipPath id="clip2"><rect x="612" y="44" width="224" height="224" rx="10"/></clipPath>
+</defs>
+<text x="82.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">0</text>
+<text x="40" y="78.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">0</text>
+<text x="138.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">1</text>
+<text x="40" y="134.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">1</text>
+<text x="194.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">2</text>
+<text x="40" y="190.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">2</text>
+<text x="250.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">3</text>
+<text x="40" y="246.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">3</text>
+<rect x="54.5" y="44.5" width="223" height="223" rx="10" fill="#F97316" fill-opacity="0.1" filter="url(#glow)"/>
+<g clip-path="url(#clip0)">
+<rect x="54" y="44" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="110" y="44" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="166" y="44" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="222" y="44" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="54" y="100" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="54" y="156" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="54" y="212" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+</g>
+<line x1="110.5" y1="44" x2="110.5" y2="268" stroke="#F97316"/>
+<line x1="166.5" y1="44" x2="166.5" y2="268" stroke="#F97316"/>
+<line x1="222.5" y1="44" x2="222.5" y2="268" stroke="#F97316"/>
+<line x1="54" y1="100.5" x2="278" y2="100.5" stroke="#F97316"/>
+<line x1="54" y1="156.5" x2="278" y2="156.5" stroke="#F97316"/>
+<line x1="54" y1="212.5" x2="278" y2="212.5" stroke="#F97316"/>
+<rect x="54.5" y="44.5" width="223" height="223" rx="10" stroke="#F97316"/>
+<text x="82.0" y="82.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">3</text>
+<text x="138.0" y="82.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<text x="194.0" y="82.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="250.0" y="82.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="82.0" y="138.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<text x="138.0" y="138.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">4</text>
+<text x="194.0" y="138.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">4</text>
+<text x="250.0" y="138.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">5</text>
+<text x="82.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="138.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">4</text>
+<text x="194.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="250.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="82.0" y="250.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="138.0" y="250.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">4</text>
+<text x="194.0" y="250.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="250.0" y="250.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="166.0" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">row 0 = column 0</text>
+<text x="361.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">0</text>
+<text x="319" y="78.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">0</text>
+<text x="417.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">1</text>
+<text x="319" y="134.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">1</text>
+<text x="473.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">2</text>
+<text x="319" y="190.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">2</text>
+<text x="529.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">3</text>
+<text x="319" y="246.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">3</text>
+<rect x="333.5" y="44.5" width="223" height="223" rx="10" fill="#F97316" fill-opacity="0.1" filter="url(#glow)"/>
+<g clip-path="url(#clip1)">
+<rect x="445" y="44" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="445" y="100" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="333" y="156" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="389" y="156" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="445" y="156" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="501" y="156" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="445" y="212" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+</g>
+<line x1="389.5" y1="44" x2="389.5" y2="268" stroke="#F97316"/>
+<line x1="445.5" y1="44" x2="445.5" y2="268" stroke="#F97316"/>
+<line x1="501.5" y1="44" x2="501.5" y2="268" stroke="#F97316"/>
+<line x1="333" y1="100.5" x2="557" y2="100.5" stroke="#F97316"/>
+<line x1="333" y1="156.5" x2="557" y2="156.5" stroke="#F97316"/>
+<line x1="333" y1="212.5" x2="557" y2="212.5" stroke="#F97316"/>
+<rect x="333.5" y="44.5" width="223" height="223" rx="10" stroke="#F97316"/>
+<text x="361.0" y="82.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">3</text>
+<text x="417.0" y="82.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<text x="473.0" y="82.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="529.0" y="82.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="361.0" y="138.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<text x="417.0" y="138.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">4</text>
+<text x="473.0" y="138.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">4</text>
+<text x="529.0" y="138.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">5</text>
+<text x="361.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="417.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">4</text>
+<text x="473.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="529.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="361.0" y="250.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="417.0" y="250.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">4</text>
+<text x="473.0" y="250.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="529.0" y="250.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="445.0" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">row 2 = column 2</text>
+<text x="640.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">0</text>
+<text x="598" y="78.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">0</text>
+<text x="696.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">1</text>
+<text x="598" y="134.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">1</text>
+<text x="752.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">2</text>
+<text x="598" y="190.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">2</text>
+<text x="808.0" y="30" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">3</text>
+<text x="598" y="246.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="end">3</text>
+<rect x="612.5" y="44.5" width="223" height="223" rx="10" fill="#F97316" fill-opacity="0.1" filter="url(#glow)"/>
+<g clip-path="url(#clip2)">
+<rect x="724" y="44" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="724" y="100" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="724" y="156" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="612" y="212" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="668" y="212" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="724" y="212" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+<rect x="780" y="212" width="56" height="56" fill="#F97316" fill-opacity="0.35"/>
+</g>
+<line x1="668.5" y1="44" x2="668.5" y2="268" stroke="#F97316"/>
+<line x1="724.5" y1="44" x2="724.5" y2="268" stroke="#F97316"/>
+<line x1="780.5" y1="44" x2="780.5" y2="268" stroke="#F97316"/>
+<line x1="612" y1="100.5" x2="836" y2="100.5" stroke="#F97316"/>
+<line x1="612" y1="156.5" x2="836" y2="156.5" stroke="#F97316"/>
+<line x1="612" y1="212.5" x2="836" y2="212.5" stroke="#F97316"/>
+<rect x="612.5" y="44.5" width="223" height="223" rx="10" stroke="#F97316"/>
+<text x="640.0" y="82.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">3</text>
+<text x="696.0" y="82.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<text x="752.0" y="82.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="808.0" y="82.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="640.0" y="138.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">1</text>
+<text x="696.0" y="138.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">4</text>
+<text x="752.0" y="138.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">4</text>
+<text x="808.0" y="138.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">5</text>
+<text x="640.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="696.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">4</text>
+<text x="752.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="808.0" y="194.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="640.0" y="250.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="696.0" y="250.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">4</text>
+<text x="752.0" y="250.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="808.0" y="250.0" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" fill="#F97316" text-anchor="middle">2</text>
+<text x="724.0" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" fill="#717171" text-anchor="middle">row 3 = column 2</text>
+</svg>

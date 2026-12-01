@@ -1,0 +1,112 @@
+---
+title: Lowest common ancestor of a binary tree
+date: 2024-02-20
+excerpt: 'LeetCode 236: Find the lowest common ancestor of two nodes in a binary tree with a recursive DFS.'
+complexity: medium
+original_url: https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree
+tags:
+  - tree
+  - binary tree
+---
+
+## Problem Description
+
+You are given a binary tree.
+Find the lowest common ancestor (LCA) of two given nodes in the tree.
+
+According to the [definition of LCA on Wikipedia](https://en.wikipedia.org/wiki/Lowest_common_ancestor): "The lowest common
+ancestor is defined between two nodes `p` and `q` as the lowest node in `T` that has both `p` and `q` as
+descendants (where we allow a node to be a descendant of itself)."
+
+## Constraints
+
+- The number of nodes in the tree is in the range from 2 to 10<sup>5</sup>.
+- Node values are in the range from -10<sup>9</sup> to 10<sup>9</sup>.
+- All node values are unique.
+- `p != q`.
+- `p` and `q` always exist in the tree.
+
+## Examples
+
+<Tabs>
+  <Tab label="Example #1">
+    ![Binary tree with p = 5, q = 1 and their LCA 3](/posts/longest-common-ancestor-of-binary-tree/example-1.svg)
+
+    **Input**: the tree above, `p = 5`, `q = 1`.
+
+    **Answer**: `3`
+
+    **Explanation**: The LCA of nodes 5 and 1 is 3.
+
+  </Tab>
+  <Tab label="Example #2">
+    ![Binary tree with p = 5, q = 4 and their LCA 5](/posts/longest-common-ancestor-of-binary-tree/example-2.svg)
+
+    **Input**: the tree above, `p = 5`, `q = 4`.
+
+    **Answer**: `5`
+
+    **Explanation**: The LCA of nodes 5 and 4 is 5, since a node can be a descendant of itself according to the LCA definition.
+
+  </Tab>
+</Tabs>
+
+## Solution
+
+The solution to this problem is fairly intuitive.
+We traverse the tree depth-first.
+As soon as we meet either `p` or `q`, we return a boolean flag.
+The flag tells us whether we've found the target nodes along some path.
+The lowest common ancestor is then the node for which both subtree recursions return `true`.
+It can also be a node that is itself one of `p` or `q` and for which one of the subtree recursions returns `true`.
+
+We'll use a recursive approach with a closure to store the `lca` variable.
+
+```typescript
+export type TreeNode = {
+  val: number;
+  left?: TreeNode;
+  right?: TreeNode;
+};
+
+export const lowestCommonAncestor = (root?: TreeNode, p?: TreeNode, q?: TreeNode): TreeNode | null => {
+  let lca: TreeNode | null = null;
+
+  const findNode = (node?: TreeNode): boolean => {
+    if (!node || !p || !q) {
+      return false;
+    }
+
+    const left = findNode(node.left);
+    const right = findNode(node.right);
+
+    if (left && right) {
+      lca = node;
+      return true;
+    }
+
+    if (node.val == p.val || node.val == q.val) {
+      if (left || right) {
+        lca = node;
+      }
+      return true;
+    }
+
+    return left || right;
+  };
+
+  findNode(root);
+
+  return lca;
+};
+```
+
+### Complexity Analysis
+
+**Time Complexity**
+
+`O(n)`, since in the worst case we need to visit all `n` nodes of the tree.
+
+**Space Complexity**
+
+`O(n)`, since the maximum space used by the recursion stack is `n`.

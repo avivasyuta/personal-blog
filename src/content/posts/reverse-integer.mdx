@@ -1,0 +1,133 @@
+---
+title: Reverse integer
+date: 2023-12-08
+excerpt: 'LeetCode 7: Reverse the digits of a signed 32-bit integer while detecting overflow without 64-bit integers.'
+complexity: medium
+original_url: https://leetcode.com/problems/reverse-integer/description/
+tags:
+  - math
+  - integers
+---
+
+## Problem Description
+
+You are given a signed 32-bit integer `x`.
+Write a function `reverse` that takes `x` and returns the number with its digits reversed.
+
+If reversing `x` causes the value to go outside the signed 32-bit integer range <code>[-2<sup>31</sup>, 2<sup>31</sup> - 1]</code>, return `0`.
+Assume the environment does not allow you to store 64-bit integers (signed or unsigned).
+
+## Constraints
+
+- `x` is in the range from <code>-2<sup>31</sup></code> to <code>2<sup>31</sup> - 1</code>
+
+## Examples
+
+<Tabs>
+  <Tab label="Example #1">
+    **Input**: `x = 123`
+
+    **Answer**: `321`
+
+  </Tab>
+  <Tab label="Example #2">
+    **Input**: `x = -123`
+
+    **Answer**: `-321`
+
+  </Tab>
+  <Tab label="Example #3">
+    **Input**: `x = 120`
+
+    **Answer**: `21`
+
+  </Tab>
+  <Tab label="Example #4">
+    **Input**: `x = 2147483647`
+
+    **Answer**: `0`
+
+    The reversed number `7463847412` is outside the 32-bit range.
+
+  </Tab>
+  <Tab label="Example #5">
+    **Input**: `x = -2147483647`
+
+    **Answer**: `0`
+
+    The reversed number `-7463847412` is outside the 32-bit range.
+
+  </Tab>
+</Tabs>
+
+## Solution
+
+Let's split the problem into two parts:
+
+1. Reversing a small number. For this we reuse the `reverse` function from the [A number after a double reversal](/blog/number-double-reversion) problem.
+2. Handling a possible overflow of the 32-bit range.
+
+### 32-bit overflow
+
+As the problem states, the number cannot exceed the 32-bit range <code>[-2<sup>31</sup>, 2<sup>31</sup> - 1]</code>.
+This means that if we try to reverse `2147483647`, on the last iteration we get `7463847412`, which is way out of bounds.
+
+So how do we handle the overflow?
+
+Let's call the upper bound of the 32-bit range `MAX_INT` and the lower bound `MIN_INT`.
+Now let's state a few rules.
+
+**For positive numbers**
+
+- If `res > MAX_INT / 10`, then after multiplying it by 10 and adding `right` we're guaranteed to overflow.
+- If `res == MAX_INT / 10`, then after multiplying it by 10 and adding `right` we overflow only if `right > 7`.
+
+**For negative numbers**
+
+- If `res < MIN_INT / 10`, then after multiplying it by 10 and adding `right` we're guaranteed to overflow.
+- If `res == MIN_INT / 10`, then after multiplying it by 10 and adding `right` we overflow only if `right < -8`.
+
+### Implementation
+
+Note that in TypeScript we have to round floating-point numbers depending on their sign.
+There are also no built-in constants for the minimum and maximum 32-bit integers, so we define them manually.
+
+```typescript
+export const reverse = (x: number): number => {
+  const maxInt32 = Math.pow(2, 31) - 1;
+  const minInt32 = Math.pow(2, 31) * -1;
+
+  let left = x;
+  let res = 0;
+
+  while (left !== 0) {
+    const right = left % 10;
+    left = left > 0 ? Math.floor(left / 10) : Math.ceil(left / 10);
+
+    const max = Math.floor(maxInt32 / 10);
+    const min = Math.ceil(minInt32 / 10);
+
+    if (res > max || (res == max && right > 7)) {
+      return 0;
+    }
+    if (res < min || (res == min && right < -7)) {
+      return 0;
+    }
+
+    res = res * 10 + right;
+  }
+
+  return res;
+};
+```
+
+### Complexity Analysis
+
+**Time Complexity**
+
+To reverse the number we perform `k` iterations, where `k` is the number of digits, which is roughly `log(x)`.
+So the complexity is `O(log(x))`.
+
+**Space Complexity**
+
+`O(1)`: the additional memory is constant.

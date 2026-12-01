@@ -1,6 +1,6 @@
 ---
 title: Can place flowers
-date: 2026-03-29
+date: 2023-12-29
 excerpt: 'LeetCode 605: Determine whether n new flowers can be planted in a flowerbed without violating the no-adjacent-flowers rule.'
 complexity: easy
 original_url: https://leetcode.com/problems/can-place-flowers/description/
@@ -14,7 +14,7 @@ tags:
 You are given an integer array `flowerbed` and a number `n`.
 
 The array describes a flower bed, where each element can be `1` (a flower is planted at this spot) or `0` (an empty spot).
-There is a constraint — flowers cannot be planted in adjacent spots.
+There is a constraint: flowers cannot be planted in adjacent spots.
 
 Write a function that determines whether we can plant `n` new flowers in the flower bed.
 
@@ -51,7 +51,7 @@ Write a function that determines whether we can plant `n` new flowers in the flo
 
 The problem is fairly straightforward and can be solved in a single pass through the array:
 
-- If the current element is `1` — we cannot plant a flower here. Move to the next element (we can skip one ahead, since the next slot is also unavailable)
+- If the current element is `1`, we cannot plant a flower here. Move to the next element (we can skip one ahead, since the next slot is also unavailable)
 - If the current element is `0`, we need to check its neighbors:
   - If we're checking the `0`th element, we can plant a flower if the `1`st element is also `0`
   - If we're checking the last element, we can plant a flower if the second-to-last element is also `0`
@@ -120,4 +120,4 @@ To find the answer, we only need to traverse the array once. So the time complex
 
 **Space Complexity**
 
-Since we don't need any additional data structures that depend on the input size, the space complexity is constant — `O(1)`.
+Since we don't need any additional data structures that depend on the input size, the space complexity is constant: `O(1)`.

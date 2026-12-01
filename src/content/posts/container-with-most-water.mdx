@@ -52,7 +52,7 @@ The problem reduces to finding the rectangle with the maximum area.
 A classic approach for problems like this is the **sliding window** (two-pointer) technique.
 The idea is to maintain a window and, depending on some condition, shift one or both of its boundaries.
 
-Here we start with the window spanning the entire array — the rectangle with the maximum width.
+Here we start with the window spanning the entire array, which gives the rectangle with the maximum width.
 We then shrink the window until its width reaches one. Since we start at maximum width, the only way to get a larger area as we narrow the window is to increase the height.
 
 Therefore, we should shrink from the side with the smaller height, giving us a chance to raise the minimum height of the container.
@@ -102,9 +102,9 @@ export const maxArea = (height: number[]): number => {
 **Time Complexity**
 
 On each iteration we move either the right or the left boundary. In total we move the boundaries `O(n - 1)` times.
-That is the only variable factor, so the algorithm has linear time complexity — `O(n)`.
+That is the only variable factor, so the algorithm has linear time complexity: `O(n)`.
 
 **Space Complexity**
 
 We neither transform the input nor store any intermediate results.
-The space complexity is constant — `O(1)`.
+The space complexity is constant: `O(1)`.
