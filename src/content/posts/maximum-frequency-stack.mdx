@@ -57,13 +57,12 @@ stack.pop(); // 4
 **Explanation**:
 
 1. `5` is popped first, since it's the most frequent element in the stack. The popped `5` is the one that was
-    added last (as in a stack)
+   added last (as in a stack)
 2. `7` is popped second, since both `5` and `7` now occur twice, but the last `7` was
-    pushed later than the remaining last `5` (the `5` from the last `push` was popped by the first `pop` call)
+   pushed later than the remaining last `5` (the `5` from the last `push` was popped by the first `pop` call)
 3. `5` is popped third, since it's now the most frequent element in the stack
 4. `4` is popped fourth, since all elements now have the same frequency (each occurs once), and `4` was
-    pushed last
-
+   pushed last
 
 ## Solution
 
