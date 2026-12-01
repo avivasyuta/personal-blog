@@ -27,6 +27,7 @@ export function getPostsByFilter(filter: PostsFilter): SimplePost[] {
         complexity: data.complexity,
         tags: data.tags,
         original_url: data.original_url,
+        author: data.author,
       };
     });
 
@@ -60,6 +61,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
       original_url: data.original_url,
       tags: data.tags,
       complexity: data.complexity,
+      author: data.author,
     };
   }
 
@@ -74,6 +76,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
     content: contentHtml,
     isMdx: false,
     original_url: data.original_url,
+    author: data.author,
   };
 }
 

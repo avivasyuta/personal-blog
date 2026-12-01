@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { FiArrowLeft, FiExternalLink } from 'react-icons/fi';
 import { getPostBySlug, getAllPostSlugs } from '@/src/lib/posts';
+import { getAuthor } from '@/src/lib/authors';
 import { MDXContent } from '@/src/components/shared/mdx-content';
 import { ComplexityBadge, complexityAccent } from '@/src/components/shared/complexity-badge';
 import { PageBanner } from '@/src/components/shared/page-banner';
@@ -25,14 +26,18 @@ export async function generateMetadata({ params }: Props) {
     return { title: 'Post Not Found' };
   }
 
+  const author = getAuthor(post.author);
+
   return {
     title: post.title,
     description: post.excerpt,
+    authors: [{ name: author.name, url: author.url }],
     openGraph: {
       title: post.title,
       description: post.excerpt,
       type: 'article',
       publishedTime: post.date,
+      authors: [author.url],
     },
     twitter: {
       card: 'summary_large_image',
@@ -58,6 +63,7 @@ export default async function BlogPostPage({ params }: Props) {
 
   const headings = post.isMdx ? headingsOf(post.content) : [];
   const accent = complexityAccent(post.complexity);
+  const author = getAuthor(post.author);
 
   return (
     <>
@@ -106,6 +112,20 @@ export default async function BlogPostPage({ params }: Props) {
                   </dd>
                 </div>
               )}
+
+              <div className="flex items-center justify-between gap-4">
+                <dt className="text-white/60">Author</dt>
+                <dd>
+                  <a
+                    href={author.url}
+                    target="_blank"
+                    rel="noopener noreferrer author"
+                    className="inline-flex items-center gap-1.5 font-medium text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white"
+                  >
+                    {author.name}
+                  </a>
+                </dd>
+              </div>
 
               <div className="flex items-center justify-between gap-4">
                 <dt className="text-white/60">Published</dt>

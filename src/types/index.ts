@@ -7,6 +7,11 @@ export type Location = {
 
 export type Complexity = 'hard' | 'medium' | 'easy';
 
+export type Author = {
+  name: string;
+  url: string;
+};
+
 export type Post = {
   slug: string;
   title: string;
@@ -17,6 +22,8 @@ export type Post = {
   complexity?: Complexity;
   tags?: string[];
   original_url?: string;
+  // Author id from the frontmatter, resolved with getAuthor
+  author?: string;
 };
 
 export type SimplePost = Omit<Post, 'content'>;
