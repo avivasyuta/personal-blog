@@ -7,6 +7,6 @@ describe('externalLinkProps', () => {
   });
 
   it('keeps a link within the site in the same tab', () => {
-    expect(externalLinkProps('/projects/meetbell')).toEqual({});
+    expect(externalLinkProps('/blog')).toEqual({});
   });
 });
