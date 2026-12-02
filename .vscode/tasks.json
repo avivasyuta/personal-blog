@@ -3,9 +3,9 @@
   "tasks": [
     {
       "type": "shell",
-      "command": "bun dev",
+      "command": "npm run dev",
       "problemMatcher": [],
-      "label": "bun: dev",
+      "label": "npm: dev",
       "detail": "Run app in development mode"
     }
   ]

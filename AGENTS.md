@@ -2,11 +2,11 @@ Project-level guidance for coding agents working in this repository.
 
 - Framework: Next.js (App Router)
 - Language: TypeScript
-- Package manager: Bun
-- Install dependencies: `bun install`
-- Run dev server: `bun dev`
-- Create production build: `bun run build`
-- Run lint checks: `bun run lint`
+- Package manager: npm
+- Install dependencies: `npm install`
+- Run dev server: `npm run dev`
+- Create production build: `npm run build`
+- Run lint checks: `npm run lint`
 - Keep changes focused and minimal for the requested task.
 - Prefer updating existing components over adding new abstractions.
 - Preserve current code style and naming conventions.
