@@ -20,7 +20,7 @@ function localizedEntries(path: string, lastModified?: Date): MetadataRoute.Site
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ['/', '/projects', '/projects/meetbell', '/projects/meetbell/privacy', '/blog'];
+  const pages = ['/', '/projects', '/blog'];
 
   // Posts are written in English only; their Russian pages point search engines to the English ones
   const posts = getPostsByFilter({}).map((post) => ({

@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { Project } from '@/src/types';
-import { localizedPath, type Locale, type Localized } from '@/src/i18n/locales';
-import { MeetbellMenuBar } from '@/src/components/shared/meetbell-preview';
+import { type Locale, type Localized } from '@/src/i18n/locales';
 import { PhoneScreenshot } from '@/src/components/shared/phone-screenshot';
 
 type ProjectText = Pick<Project, 'description' | 'tagline' | 'platform'>;
@@ -13,12 +12,15 @@ const altTexts: Localized<Record<string, string>> = {
     booplyMeals: 'Booply meals for today',
     booplyHome: 'Booply Home screen',
     mockiatoMocks: 'Mockiato mocks list',
+    meetbellReminder: 'Meetbell full-screen reminder with a countdown to the meeting and a button to join the call',
   },
   ru: {
     booplyMedications: 'Лекарства на сегодня в Booply',
     booplyMeals: 'Кормления на сегодня в Booply',
     booplyHome: 'Главный экран Booply',
     mockiatoMocks: 'Список моков в Mockiato',
+    meetbellReminder:
+      'Полноэкранное напоминание Meetbell с обратным отсчетом до встречи и кнопкой подключения к звонку',
   },
 };
 
@@ -65,7 +67,7 @@ const texts: Localized<Record<string, ProjectText>> = {
   },
 };
 
-// Booply's and Mockiato's sites have their own language switch, so the Russian page links straight to their Russian versions
+// The projects' sites have their own language switch, so the Russian page links straight to their Russian versions
 const booplyLinks: Localized<string> = {
   en: 'https://booply.ivasiuta.dev',
   ru: 'https://booply.ivasiuta.dev/ru',
@@ -74,6 +76,11 @@ const booplyLinks: Localized<string> = {
 const mockiatoLinks: Localized<string> = {
   en: 'https://mockiato.ivasiuta.dev',
   ru: 'https://mockiato.ivasiuta.dev/ru',
+};
+
+const meetbellLinks: Localized<string> = {
+  en: 'https://meetbell.ivasiuta.dev',
+  ru: 'https://meetbell.ivasiuta.dev/ru',
 };
 
 export function getProjects(locale: Locale): Project[] {
@@ -128,26 +135,23 @@ export function getProjects(locale: Locale): Project[] {
     {
       name: 'Meetbell',
       ...texts[locale].Meetbell,
-      link: localizedPath(locale, '/projects/meetbell'),
+      link: meetbellLinks[locale],
       logoPath: '/meetbell/meetbell.png',
       accent: '#1fc27a',
+      // A real screenshot of the full-screen reminder covering the Mac's screen. It carries fine noise that keeps
+      // the dark gradient from banding, so it is served as is: Next's re-encoding would wipe the noise out
       preview: (
-        <MeetbellMenuBar
-          isOpen
-          className="h-[24rem] shadow-2xl md:h-[30rem]"
+        <Image
+          src="/meetbell/reminder.webp"
+          width={1600}
+          height={1039}
+          unoptimized
+          alt={alt.meetbellReminder}
+          className="h-auto w-full rounded-xl border border-white/15 shadow-2xl"
         />
       ),
-      // Only the top right corner of the screen: the menu bar wider than the card runs off its left edge,
-      // and the menu is narrower, so the desktop shows beside it
-      cardPreviewClassName:
-        'max-md:justify-end max-md:*:w-[150%] max-md:*:max-w-none max-md:*:shrink-0 max-md:[&_[data-menu]]:w-68',
+      // The middle of the screen with the reminder: the edges run off the card's sides and bottom
+      cardPreviewClassName: 'max-md:*:w-[160%] max-md:*:max-w-none max-md:*:shrink-0',
     },
   ];
-}
-
-// The project's entry by name, so its page reuses the same preview as its slide in the carousel
-export function getProject(name: string, locale: Locale): Project {
-  const project = getProjects(locale).find((item) => item.name === name);
-  if (!project) throw new Error(`Unknown project: ${name}`);
-  return project;
 }

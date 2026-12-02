@@ -29,7 +29,7 @@ describe('localeFromPathname', () => {
 describe('unlocalizedPath', () => {
   it('drops the language prefix', () => {
     expect(unlocalizedPath('/ru')).toBe('/');
-    expect(unlocalizedPath('/ru/projects/meetbell')).toBe('/projects/meetbell');
+    expect(unlocalizedPath('/ru/projects')).toBe('/projects');
     expect(unlocalizedPath('/blog')).toBe('/blog');
   });
 });
