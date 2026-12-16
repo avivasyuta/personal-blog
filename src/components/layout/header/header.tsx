@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { FiDownload } from 'react-icons/fi';
 import { DesktopNavigation } from '@/src/components/layout/navigation';
 import { LanguageSwitcher } from '@/src/components/layout/language-switcher';
+import { Logo } from '@/src/components/shared/logo';
 import { dictionaries } from '@/src/i18n/dictionaries';
 import { localizedPath, type Locale } from '@/src/i18n/locales';
 
@@ -34,17 +35,16 @@ export function Header({ locale }: { locale: Locale }) {
       <div className="flex justify-center md:justify-between items-center w-full max-w-7xl px-4 md:px-8">
         <Link
           href={localizedPath(locale, '/')}
-          className="font-mono font-bold text-2xl text-primary hover:text-primary-hover transition-colors"
+          aria-label={dictionaries[locale].site.title}
+          className="inline-flex h-11 items-center transition-[filter] hover:brightness-125"
         >
-          {'<AI/>'}
+          <Logo />
         </Link>
 
         <div className="hidden md:flex md:items-center md:gap-6">
           <DesktopNavigation />
 
           <div className="h-6 w-px bg-border"></div>
-
-          <LanguageSwitcher locale={locale} />
 
           <Link
             href="/Ivasiuta Aleksei CV. Senior Software Engineer.pdf"
@@ -54,6 +54,8 @@ export function Header({ locale }: { locale: Locale }) {
             <FiDownload size={14} />
             {dictionaries[locale].ui.cv}
           </Link>
+
+          <LanguageSwitcher locale={locale} />
         </div>
       </div>
     </header>

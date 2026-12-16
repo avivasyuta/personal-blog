@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { Logo } from '@/src/components/shared/logo';
 
 export const runtime = 'edge';
 export const alt = 'Aleksei Ivasiuta | Senior Software Engineer';
@@ -65,17 +66,10 @@ export default async function Image() {
             boxShadow: '0 0 40px rgba(249,115,22,0.15)',
           }}
         >
-          <span
-            style={{
-              fontSize: '44px',
-              fontWeight: 700,
-              color: '#f97316',
-              fontFamily: 'monospace',
-              letterSpacing: '-1px',
-            }}
-          >
-            AI
-          </span>
+          <Logo
+            compact
+            height={48}
+          />
         </div>
       </div>
 

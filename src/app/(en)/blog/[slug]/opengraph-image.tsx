@@ -1,4 +1,5 @@
 import { ImageResponse } from 'next/og';
+import { Logo } from '@/src/components/shared/logo';
 import { getPostBySlug, getAllPostSlugs } from '@/src/lib/posts';
 
 export const alt = 'Blog post';
@@ -133,17 +134,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               boxShadow: '0 0 24px rgba(249,115,22,0.12)',
             }}
           >
-            <span
-              style={{
-                fontSize: '26px',
-                fontWeight: 700,
-                color: '#f97316',
-                fontFamily: 'monospace',
-                letterSpacing: '-1px',
-              }}
-            >
-              AI
-            </span>
+            <Logo compact />
           </div>
 
           <div
