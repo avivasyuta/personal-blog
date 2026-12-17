@@ -9,14 +9,14 @@ type ProjectText = Pick<Project, 'description' | 'tagline' | 'platform'>;
 const altTexts: Localized<Record<string, string>> = {
   en: {
     booplyMedications: 'Booply medications for today',
-    booplyMeals: 'Booply meals for today',
+    booplyCare: 'Booply Care tab with preventive treatments and vet visits',
     booplyHome: 'Booply Home screen',
     mockiatoMocks: 'Mockiato mocks list',
     meetbellReminder: 'Meetbell full-screen reminder with a countdown to the meeting and a button to join the call',
   },
   ru: {
     booplyMedications: 'Лекарства на сегодня в Booply',
-    booplyMeals: 'Кормления на сегодня в Booply',
+    booplyCare: 'Вкладка «Защита» в Booply с обработками и визитами к ветеринару',
     booplyHome: 'Главный экран Booply',
     mockiatoMocks: 'Список моков в Mockiato',
     meetbellReminder:
@@ -85,6 +85,7 @@ const meetbellLinks: Localized<string> = {
 
 export function getProjects(locale: Locale): Project[] {
   const alt = altTexts[locale];
+  const booplyScreens = locale === 'ru' ? '/booply/screens/ru' : '/booply/screens';
 
   return [
     {
@@ -93,23 +94,22 @@ export function getProjects(locale: Locale): Project[] {
       link: booplyLinks[locale],
       logoPath: '/booply/booply.png',
       accent: '#f0957f',
-      // A fan of three phones; the middle one shows Home, the ones behind it today's doses and meals
       preview: (
         <div className="relative aspect-[4/5] w-[min(100%,34rem)] lg:w-[min(100%,34rem,calc((100svh-21rem)*0.8))]">
           <PhoneScreenshot
-            src="/booply/screens/medications-today.png"
+            src={`${booplyScreens}/medications-today.png`}
             alt={alt.booplyMedications}
-            className="absolute top-10 left-0 w-[46%] -rotate-[8deg] rounded-[1.9rem] border-[5px] opacity-90"
+            className="absolute top-10 left-2 w-[46%] -rotate-[8deg] sm:left-0"
           />
           <PhoneScreenshot
-            src="/booply/screens/feeding-today.png"
-            alt={alt.booplyMeals}
-            className="absolute top-10 right-0 w-[46%] rotate-[8deg] rounded-[1.9rem] border-[5px] opacity-90"
+            src={`${booplyScreens}/care.png`}
+            alt={alt.booplyCare}
+            className="absolute top-10 right-2 w-[46%] rotate-[8deg] sm:right-0"
           />
           <PhoneScreenshot
-            src="/booply/screens/home.png"
+            src={`${booplyScreens}/home.png`}
             alt={alt.booplyHome}
-            className="absolute left-1/2 top-0 w-[56%] -translate-x-1/2 rounded-[2.2rem] border-[6px]"
+            className="absolute left-1/2 top-0 w-[56%] -translate-x-1/2"
           />
         </div>
       ),
