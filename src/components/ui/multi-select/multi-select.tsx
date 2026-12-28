@@ -1,7 +1,7 @@
 'use client';
 
-import { Select as SelectPrimitive } from '@base-ui/react/select';
-import { FiCheck, FiChevronDown, FiX } from 'react-icons/fi';
+import { Combobox } from '@base-ui/react/combobox';
+import { FiCheck, FiChevronDown, FiSearch, FiX } from 'react-icons/fi';
 import { cn } from '@/src/lib/utils';
 import { Button } from '@/src/components/ui/button';
 
@@ -15,41 +15,50 @@ type MultiSelectProps = {
   onChange?: (value: string[]) => void;
   onClear?: () => void;
   placeholder?: string;
+  searchPlaceholder?: string;
+  emptyMessage?: string;
   options: SelectOption[];
   className?: string;
 };
 
+// Picks several options from a long list, narrowed down by typing
 export function MultiSelect({
   value = [],
   onChange,
   onClear,
   placeholder = 'Select...',
+  searchPlaceholder = 'Search...',
+  emptyMessage = 'Nothing found',
   options,
   className,
 }: MultiSelectProps) {
   const hasValue = value.length > 0;
 
   return (
-    <SelectPrimitive.Root
+    <Combobox.Root
       multiple
+      items={options}
       value={value}
       onValueChange={onChange}
     >
       <div className={cn('relative inline-flex items-center', className)}>
-        <SelectPrimitive.Trigger
-          className={cn(
-            'appearance-none flex items-center gap-1.5 rounded-lg bg-surface border border-border pl-3 py-1.5 text-sm text-foreground focus:outline-none focus:border-primary transition-colors cursor-pointer',
-            hasValue ? 'pr-14' : 'pr-8'
-          )}
-        >
+        <Combobox.Trigger className="appearance-none grid h-10 items-center justify-items-start rounded-lg bg-surface border border-border pl-3 pr-14 text-sm text-foreground focus:outline-none focus:border-primary transition-colors cursor-pointer">
           {hasValue ? (
-            <span>
-              Tags <span className="text-text-tertiary">({value.length})</span>
+            <span className="col-start-1 row-start-1 whitespace-nowrap">
+              {placeholder} <span className="text-text-tertiary">({value.length})</span>
             </span>
           ) : (
-            <span className="text-muted-foreground">{placeholder}</span>
+            <span className="col-start-1 row-start-1 text-muted-foreground">{placeholder}</span>
           )}
-        </SelectPrimitive.Trigger>
+
+          {/* Invisible, as wide as the longest text can get, so selecting doesn't change the width */}
+          <span
+            aria-hidden
+            className="invisible col-start-1 row-start-1 whitespace-nowrap"
+          >
+            {placeholder} ({options.length})
+          </span>
+        </Combobox.Trigger>
 
         {hasValue && onClear && (
           <Button
@@ -71,33 +80,55 @@ export function MultiSelect({
           className="absolute right-2.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none"
         />
 
-        <SelectPrimitive.Portal>
-          <SelectPrimitive.Positioner
+        <Combobox.Portal>
+          <Combobox.Positioner
             sideOffset={6}
             align="start"
+            className="z-50"
           >
-            <SelectPrimitive.Popup className="z-50 min-w-(--anchor-width) rounded-xl bg-surface border border-border shadow-lg py-1 outline-none data-starting-style:opacity-0 data-ending-style:opacity-0 transition-opacity duration-150">
-              {options.map((option) => (
-                <SelectPrimitive.Item
-                  key={option.value}
-                  value={option.value}
-                  className="group flex items-center gap-2 px-3 py-1.5 text-sm text-foreground cursor-pointer transition-colors outline-none data-highlighted:bg-surface-hover"
-                >
-                  <span className="size-3.5 rounded border flex items-center justify-center shrink-0 border-border group-data-selected:bg-primary group-data-selected:border-primary text-white transition-colors">
-                    <SelectPrimitive.ItemIndicator>
-                      <FiCheck
-                        size={10}
-                        strokeWidth={2.5}
-                      />
-                    </SelectPrimitive.ItemIndicator>
-                  </span>
-                  <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
-                </SelectPrimitive.Item>
-              ))}
-            </SelectPrimitive.Popup>
-          </SelectPrimitive.Positioner>
-        </SelectPrimitive.Portal>
+            <Combobox.Popup
+              aria-label={placeholder}
+              className="flex max-h-[min(22rem,var(--available-height))] w-64 max-w-(--available-width) flex-col overflow-hidden rounded-xl border border-border bg-surface shadow-lg outline-none transition-opacity duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0"
+            >
+              <div className="relative shrink-0 border-b border-border">
+                <FiSearch
+                  size={14}
+                  className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-text-tertiary"
+                />
+
+                <Combobox.Input
+                  placeholder={searchPlaceholder}
+                  className="h-10 w-full bg-transparent pr-3 pl-9 text-base text-foreground outline-none placeholder:text-text-tertiary md:text-sm"
+                />
+              </div>
+
+              <Combobox.Empty className="px-3 py-4 text-center text-sm text-text-tertiary empty:hidden">
+                {emptyMessage}
+              </Combobox.Empty>
+
+              <Combobox.List className="min-h-0 flex-1 overflow-y-auto overscroll-contain py-1 outline-none [scrollbar-width:thin] data-empty:hidden">
+                {(option: SelectOption) => (
+                  <Combobox.Item
+                    key={option.value}
+                    value={option.value}
+                    className="group flex cursor-pointer items-center gap-2 px-3 py-1.5 text-sm text-foreground outline-none transition-colors data-highlighted:bg-surface-hover"
+                  >
+                    <span className="flex size-3.5 shrink-0 items-center justify-center rounded border border-border text-white transition-colors group-data-[selected]:border-primary group-data-[selected]:bg-primary">
+                      <Combobox.ItemIndicator>
+                        <FiCheck
+                          size={10}
+                          strokeWidth={2.5}
+                        />
+                      </Combobox.ItemIndicator>
+                    </span>
+                    {option.label}
+                  </Combobox.Item>
+                )}
+              </Combobox.List>
+            </Combobox.Popup>
+          </Combobox.Positioner>
+        </Combobox.Portal>
       </div>
-    </SelectPrimitive.Root>
+    </Combobox.Root>
   );
 }

@@ -4,11 +4,47 @@ import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { PostSearch } from '@/src/components/shared/posts-search';
 import { Complexity, PostsFilter } from '@/src/types';
-import { PostSnippet } from '@/src/components/shared/post-snippet';
-import { Loader } from '@/src/components/ui/loader';
+import { PostSnippet, PostSnippetSkeleton } from '@/src/components/shared/post-snippet';
 import type { Locale } from '@/src/i18n/locales';
 import { dictionaries } from '@/src/i18n/dictionaries';
+import { cn } from '@/src/lib/utils';
 import { usePosts } from './usePosts';
+
+const skeletonCount = 6;
+
+function PostsSkeleton() {
+  return (
+    <ul
+      aria-hidden
+      className="grid grid-cols-1 gap-5 md:grid-cols-2"
+    >
+      {Array.from({ length: skeletonCount }, (_, index) => (
+        <li key={index}>
+          <PostSnippetSkeleton />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// The static HTML of the blog, until the filter can be read from the URL in the browser
+export function PostsFallback({ locale }: { locale: Locale }) {
+  return (
+    <div
+      aria-busy
+      inert
+      className="flex flex-col gap-8"
+    >
+      <PostSearch
+        value={{ query: '', tags: [] }}
+        onChange={() => {}}
+        locale={locale}
+      />
+
+      <PostsSkeleton />
+    </div>
+  );
+}
 
 export function Posts({ locale }: { locale: Locale }) {
   const strings = dictionaries[locale].blog;
@@ -51,7 +87,10 @@ export function Posts({ locale }: { locale: Locale }) {
   const { posts, isLoading, error } = usePosts(filter, strings.fetchError);
 
   return (
-    <div className="flex flex-col gap-8">
+    <div
+      aria-busy={isLoading}
+      className="flex flex-col gap-8"
+    >
       <PostSearch
         value={filter}
         onChange={handleFilterChange}
@@ -59,7 +98,7 @@ export function Posts({ locale }: { locale: Locale }) {
         locale={locale}
       />
 
-      {isLoading && <Loader />}
+      {isLoading && posts.length === 0 && <PostsSkeleton />}
 
       {error && <p className="text-center text-sm text-text-error mt-6">{error}</p>}
 
@@ -67,7 +106,13 @@ export function Posts({ locale }: { locale: Locale }) {
         <p className="text-text-tertiary text-sm py-8 text-center">{strings.noPosts}</p>
       )}
 
-      <ul className="grid grid-cols-1 gap-5 md:grid-cols-2">
+      {/* While a new filter loads, the previous cards stay in place, only dimmed */}
+      <ul
+        className={cn(
+          'grid grid-cols-1 gap-5 transition-opacity duration-200 md:grid-cols-2',
+          isLoading && 'opacity-50'
+        )}
+      >
         {posts.map((post) => (
           <li key={post.slug}>
             <PostSnippet

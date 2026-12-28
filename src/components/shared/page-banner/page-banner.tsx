@@ -17,7 +17,8 @@ export function PageBanner({ accent, className, children }: PageBannerProps) {
     >
       <ShowcaseBackdrop />
 
-      <div className={cn('relative mx-auto w-full max-w-7xl px-4 pt-12 pb-24 md:px-8 md:pt-20 md:pb-32', className)}>
+      {/* Above the backdrop's bottom fade, which would dim the last lines of the text */}
+      <div className={cn('relative z-30 mx-auto w-full max-w-7xl px-4 pt-8 pb-12 md:px-8 md:pt-10', className)}>
         {children}
       </div>
     </section>

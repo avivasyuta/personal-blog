@@ -37,8 +37,9 @@ export function PostSearch({ value, onChange, availableTags = [], locale }: Post
   const clearAll = () => onChange({ query: '', complexity: undefined, tags: [] });
 
   return (
-    <div className="flex flex-col gap-4">
-      <div className="relative">
+    <div className="flex flex-wrap items-center gap-2">
+      {/* Phones give the search its own line, with the filters below */}
+      <div className="relative w-full md:w-auto md:max-w-md md:flex-1">
         <FiSearch
           size={16}
           className="absolute left-3 top-1/2 -translate-y-1/2 text-text-tertiary"
@@ -53,38 +54,38 @@ export function PostSearch({ value, onChange, availableTags = [], locale }: Post
         />
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
-        <Select
-          value={value.complexity}
-          onChange={(v) => onChange({ ...value, complexity: v as Complexity })}
-          onClear={() => onChange({ ...value, complexity: undefined })}
-          placeholder={strings.complexity}
-          options={complexityOptions}
+      <Select
+        value={value.complexity}
+        onChange={(v) => onChange({ ...value, complexity: v as Complexity })}
+        onClear={() => onChange({ ...value, complexity: undefined })}
+        placeholder={strings.complexity}
+        options={complexityOptions}
+      />
+
+      {tagOptions.length > 0 && (
+        <MultiSelect
+          value={value.tags}
+          onChange={(tags) => onChange({ ...value, tags })}
+          onClear={() => onChange({ ...value, tags: [] })}
+          placeholder={strings.tags}
+          searchPlaceholder={strings.tagsSearchPlaceholder}
+          emptyMessage={strings.noTags}
+          options={tagOptions}
         />
+      )}
 
-        {tagOptions.length > 0 && (
-          <MultiSelect
-            value={value.tags}
-            onChange={(tags) => onChange({ ...value, tags })}
-            onClear={() => onChange({ ...value, tags: [] })}
-            placeholder={strings.tags}
-            options={tagOptions}
-          />
-        )}
-
-        {hasActiveFilters && (
-          <Button
-            type="button"
-            onClick={clearAll}
-            variant="danger"
-            size="sm"
-            className="ml-auto"
-          >
-            <FiTrash2 size={12} />
-            {strings.clearAll}
-          </Button>
-        )}
-      </div>
+      {hasActiveFilters && (
+        <Button
+          type="button"
+          onClick={clearAll}
+          variant="danger"
+          size="sm"
+          className="ml-auto h-10"
+        >
+          <FiTrash2 size={12} />
+          {strings.clearAll}
+        </Button>
+      )}
     </div>
   );
 }
