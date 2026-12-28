@@ -9,7 +9,7 @@ type UsePostsResult = {
 
 export function usePosts(filter?: PostsFilter, fetchErrorMessage = 'Failed to fetch posts'): UsePostsResult {
   const [state, setState] = useState<UsePostsResult>({
-    isLoading: false,
+    isLoading: true,
     posts: [],
     error: null,
   });

@@ -81,13 +81,14 @@ export const ru: Dictionary = {
     metaTitle: 'Блог',
     metaDescription:
       'Пошаговые решения задач LeetCode и разборы структур данных с кодом на TypeScript и оценкой сложности по времени и памяти.',
-    badge: 'Блог',
     title: 'Алгоритмы шаг за шагом',
     intro:
       'Задачи LeetCode и структуры данных с решениями на TypeScript: ход рассуждений, код и сложность по времени и памяти.',
     searchPlaceholder: 'Поиск по статьям...',
     complexity: 'Сложность',
     tags: 'Теги',
+    tagsSearchPlaceholder: 'Найти тег...',
+    noTags: 'Теги не найдены',
     clearAll: 'Сбросить',
     noPosts: 'Статьи не найдены',
     fetchError: 'Не удалось загрузить статьи',

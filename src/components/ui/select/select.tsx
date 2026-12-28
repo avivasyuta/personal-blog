@@ -29,20 +29,28 @@ export function Select({ value, onChange, onClear, placeholder = 'Select...', op
 
   return (
     <SelectPrimitive.Root
+      items={options}
       value={value ?? ''}
       onValueChange={handleOnChange}
     >
       <div className={cn('relative inline-flex items-center', className)}>
-        <SelectPrimitive.Trigger
-          className={cn(
-            'appearance-none flex items-center gap-1.5 rounded-lg bg-surface border border-border pl-3 py-1.5 text-sm text-foreground focus:outline-none focus:border-primary transition-colors cursor-pointer',
-            hasValue ? 'pr-14' : 'pr-8'
-          )}
-        >
+        <SelectPrimitive.Trigger className="appearance-none grid h-10 items-center justify-items-start rounded-lg bg-surface border border-border pl-3 pr-14 text-sm text-foreground focus:outline-none focus:border-primary transition-colors cursor-pointer">
           <SelectPrimitive.Value
             placeholder={placeholder}
-            className="data-placeholder:text-muted-foreground"
+            className="col-start-1 row-start-1 data-placeholder:text-muted-foreground"
           />
+
+          {/* Every possible label, stacked and invisible: the trigger is as wide as the longest one
+              and keeps its width whatever is selected */}
+          {[placeholder, ...options.map((option) => option.label)].map((label) => (
+            <span
+              key={label}
+              aria-hidden
+              className="invisible col-start-1 row-start-1 whitespace-nowrap"
+            >
+              {label}
+            </span>
+          ))}
         </SelectPrimitive.Trigger>
 
         {hasValue && onClear && (

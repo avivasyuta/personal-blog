@@ -79,13 +79,14 @@ export const en = {
     metaTitle: 'Blog',
     metaDescription:
       'Step-by-step LeetCode problem solutions and data structure deep dives, with TypeScript code and time and space complexity analysis.',
-    badge: 'Blog',
     title: 'Algorithms, step by step',
     intro:
       'LeetCode problems and data structures, solved in TypeScript with the reasoning, the code and the time and space complexity.',
     searchPlaceholder: 'Search posts...',
     complexity: 'Complexity',
     tags: 'Tags',
+    tagsSearchPlaceholder: 'Search tags...',
+    noTags: 'No tags found',
     clearAll: 'Clear all',
     noPosts: 'No posts found',
     fetchError: 'Failed to fetch posts',
